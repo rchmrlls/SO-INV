@@ -1,0 +1,5 @@
+# BC05 • isolated company
+
+Two same-named files found with different timestamps. The user identified only the D-drive test file for read-only SDK verification and synchronization and provided one expected corporate identity. Exclude the C-drive copy and any default open file. Treat the supplied identity as the expected display and legal names until independently clarified. Do not publish those values, company paths, or confidential payloads here. Pin the canonical path and hash before connecting. No approval for InvoiceAdd or company modifications. Do not create, copy or restore a QBW.
+
+Require QuickBooks administrator authorization in the same interactive Windows session. If a different file is open, stop. A failed match must never lead to a fallback. Confirm scenario coverage separately after authorization. Required coverage includes valid customers and items, same-customer and exact-PO orders on different dates, repeated lines and rates, partial and closed lines, multiple sites, tax and unit configurations. No such coverage inferred from a filename.

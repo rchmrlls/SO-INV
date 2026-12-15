@@ -1,0 +1,7 @@
+# BC11 • duplicate prevention
+
+Browser posting stays disabled. Api cannot supply the mandatory CLI Mock. The lock is held by the worker connection and lost at disconnect. In one transaction Jobs locks the company, rejects restored and busy scopes, locks the Ready draft and checks its integer version, changes to Processing, increments version and inserts the operation. No ref number is used. A second version cannot evade the generated active key. Schema also enforces unique operation, company/draft/version and message ID. Processing, Posted and Verification Required cannot transition to Processing.
+
+The worker takes read jobs only. No automatic resubmit exists. Queued or running posts can fail before dispatch, sending is ambiguous, confirmed requires reconciliation. A failed transaction cannot undo external creation. BC12 covers persistence after the boundary. Read jobs remain available for investigation. A stale completion must pass the locked job transition and update exactly one Processing draft or roll back.
+
+Two independent PDO sessions on the private server established lock contention and an independent duplicate insert at a different version failed with 1062 on one_active_post. The synthetic CLI check also exercised a repeated request, stale version, prohibited states and repeated startup recovery. No external call, simultaneous real posting or high-load claim. Review these gates again before introducing any write transport.

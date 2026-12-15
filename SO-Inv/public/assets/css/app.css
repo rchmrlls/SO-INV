@@ -1,0 +1,47 @@
+body {
+    background: #f5f7fa;
+    font-size: .9rem
+}
+
+nav {
+    min-width: 13rem;
+    min-height: calc(100vh - 56px)
+}
+
+nav .nav-link:not(.active) {
+    color: #293d53
+}
+
+main {
+    min-width: 0
+}
+
+.table {
+    background: white;
+    font-variant-numeric: tabular-nums
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+    white-space: pre-wrap
+}
+
+.card {
+    border-color: #dde3eb
+}
+
+select,
+option {
+    white-space: pre
+}
+
+@media(max-width:900px) {
+    nav {
+        min-width: 10rem
+    }
+
+    nav .bi {
+        display: none
+    }
+}

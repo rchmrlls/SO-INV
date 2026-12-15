@@ -1,0 +1,9 @@
+# Initial repository audit • 14 December 2026, Manila
+
+The first forced recursive listing of C:\xampp\htdocs\SO-Inv returned zero entries. No repository, branch, existing changes, README, AGENTS, plans, code, settings, schemas, migrations or tests. No parent AGENTS found. A matching workbook appeared by the second pre-write inspection. Preserve it. The only supplied plan text is the Phase 2 directive. Follow its B01–B18 sequence and preserve the approved rules. No pre-existing application to migrate.
+
+Windows x64 build 26200. XAMPP PHP 8.2.35 x64 ZTS includes PDO MySQL, BCMath, DOM, SimpleXML and mbstring. COM DLL present, disabled by default, CLI extension check returned 1. Apache 2.4.58 service running with htdocs on port 80 and AllowOverride All. Deny this tree immediately. The mysql service points to XAMPP MariaDB 10.4.32. No verified MySQL 8.4 development host, server UUID, grants or backup. No DB connection or SQL permitted here. Node 24.22.1, Framework64 csc and WebView2 runtime 158.0.4370.61 found. No Inno compiler or dotnet CLI in PATH. See companion audits for Intuit and Excel.
+
+Git absent from PATH and searches. Official portable MinGit 2.56.1.windows.2 extracted in TEMP after matching release SHA-256 e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28. No global installation. Initialize main without commits or remotes. Compare untracked contents and hashes as well as tracked diffs. No user files may be staged. QA directory enumeration and CIM were restricted in sandbox. Service path checked via registry. No authorization inferred from folder names.
+
+Risks include the shared document root, mixed service identities, unverified company, stale allocations and legacy reference tie breaks. Isolate local host, build schema then interface and read pipeline, keep posting closed through recovery and SDK verification. Only offline development checks are authorized without verified targets.

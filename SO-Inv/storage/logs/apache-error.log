@@ -1,0 +1,5 @@
+[Mon Dec 14 14:06:19.800944 2026] [mpm_winnt:notice] [pid 5728:tid 380] AH00354: Child: Starting 64 worker threads.
+[Mon Dec 14 14:06:38.482629 2026] [core:warn] [pid 17272:tid 384] AH00098: pid file C:/xampp/htdocs/SO-Inv/storage/logs/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Mon Dec 14 14:06:38.514252 2026] [mpm_winnt:notice] [pid 17272:tid 384] AH00354: Child: Starting 64 worker threads.
+[Mon Dec 14 14:10:16.794926 2026] [core:warn] [pid 18572:tid 356] AH00098: pid file C:/xampp/htdocs/SO-Inv/storage/logs/httpd.pid overwritten -- Unclean shutdown of previous Apache run?
+[Mon Dec 14 14:10:16.825725 2026] [mpm_winnt:notice] [pid 18572:tid 356] AH00354: Child: Starting 64 worker threads.
