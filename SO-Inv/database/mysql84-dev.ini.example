@@ -1,0 +1,15 @@
+[mysqld]
+basedir="@ROOT@/server"
+datadir="@ROOT@/data"
+log-error="@ROOT@/log/mysql84-dev.err"
+pid-file="@ROOT@/mysql84-dev.pid"
+port=3307
+bind-address=127.0.0.1
+mysqlx=OFF
+local-infile=OFF
+secure-file-priv=NULL
+character-set-server=utf8mb4
+collation-server=utf8mb4_0900_bin
+default-time-zone="+00:00"
+innodb-flush-log-at-trx-commit=1
+sync-binlog=1
