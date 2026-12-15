@@ -1,1 +1,0 @@
-<table id="draft-table"></table>
