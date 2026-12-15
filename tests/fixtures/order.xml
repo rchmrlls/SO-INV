@@ -1,5 +1,0 @@
-<SalesOrderRet><TxnID>SO1</TxnID><TimeCreated>2026-01-02T09:00:00+08:00</TimeCreated><TimeModified>2026-01-02T09:30:00+08:00</TimeModified>
-<EditSequence>17</EditSequence><CustomerRef><ListID>C1</ListID></CustomerRef><TxnDate>2026-01-02</TxnDate><RefNumber>23</RefNumber>
-<PONumber>001</PONumber><TotalAmount>20</TotalAmount><IsManuallyClosed>false</IsManuallyClosed><IsFullyInvoiced>false</IsFullyInvoiced>
-<SalesOrderLineRet><TxnLineID>L1</TxnLineID><ItemRef><ListID>I1</ListID></ItemRef><Quantity>10</Quantity><Rate>2</Rate>
-<InventorySiteRef><ListID>W1</ListID></InventorySiteRef><Invoiced>2.5</Invoiced><IsManuallyClosed>false</IsManuallyClosed></SalesOrderLineRet></SalesOrderRet>
