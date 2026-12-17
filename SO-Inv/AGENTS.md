@@ -1,5 +1,11 @@
 # MET SO-INVOICE
 
+## 16 December 2026 • BC06 and BC07 status
+
+Keep the dedicated MySQL instance stopped at the user's direction. Preserve the earlier company's incomplete BC07 evidence. Never resume that job against a replacement, assume a rollback or reuse its permission, path, identity or checkpoints. Require explicit new target confirmation and scope approval before COM. No automatic retry, posting, mock conversion or BC08. [Actual integration audit](docs/audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The one approved attended read-only replacement attempt ended at BeginSession (80042580). That authorization to attempt is exhausted. Do not retry or broaden scope.
+
 Convert MET_QuickBooks_Invoice_AddOn.xlsm into a single-workstation SO-to-invoice desktop client for QuickBooks Enterprise Solutions 24.0. Read docs/SYSTEM_PLAN.md and docs/BUSINESS_RULES.md first. Workbook read-only, never execute macros. PLAN approved → BUILD only → TEST → DEBUG → PRODUCTION. Explicit authorization required for each transition. No acceptance tests, production access, installation or live writes here.
 
 Use strict native PHP 8, PDO and BCMath for business rules. Keep controllers, data access, services, DOM/SimpleXML and COM transport separate. MySQL 8.4 only. Local Apache loopback and WebView2 with minimal Windows launcher. Bootstrap 5, Icons, Table, SweetAlert2, vanilla Fetch and jQuery only for Table. No login or accounts. No LAN, secrets, payloads or company data in Git.
@@ -38,3 +44,23 @@ Offline baseline 0.2-dev frozen on 15 December 2026. Consult docs/audits/OFFLINE
 Use the project .git on main without GIT_DIR or GIT_WORK_TREE. Keep core.autocrlf false for byte fidelity. Protect the original TEMP metadata, encrypted opening copy, history and annotated v0.2-dev tag. Never overwrite the tag, rewrite history or restore in place. Compare SHA-256 and inspect ignored files and full staged changes. Stage only individually reviewed paths. Never force-add, run blanket staging or include the workstation helper, workbook, credentials, machine identifiers, private logs, dumps, binaries, accounting exports or raw integration payloads. Check synthetic fixtures and templates separately. Maintain root HTTP denial and serve only public/ in the dedicated configuration.
 
 This authorization covers only the initial preservation commit, its local tag and documentation of verification. Obtain explicit approval for any further snapshot, reassociation, commit, tag, remote or push. No external publication. Keep the application frozen and audit every operation. The private local helper remains mock-only. The example contains unconfigured placeholders. Keep BC06–14 deferred and observe every lifecycle, isolation, authorization and posting restriction above.
+
+## Manual database installation and maintenance
+
+The reviewed 0.2-dev install package is in database/install. Keep database/schema.sql and migration 001 immutable. Database::digest hashes the LF-normalized canonical file. Never stamp the wrapper hash or apply the PHP and SQL routes together. For future authorized changes add a versioned forward migration and update installation DDL, migration history, runtime checks, backup inventory, verification queries and documentation together. Compare all definitions, key dependencies, financial scales and recovery rules. Report static checks separately from any approved disposable import.
+
+Use only independently verified MySQL Community 8.4 on 127.0.0.1:3307 and met_so_invoice_dev for this package. Never use XAMPP MariaDB. Require authorization, identity, exact grants, environment, backup review and private operation record before writes. Fresh installation requires a certified empty target and stop-on-error execution. Preserve existing databases, never silently bypass checks and stop on partial installs. No service changes or provisioning by implication. Keep synthetic data optional, reserved to the desktop mock marker and separate from schema, production and SDK workflows. Never seed an existing ledger. No required defaults today.
+
+Keep SQL exclusions narrow. Review each allowed file, verify read-only checks, audit actual modifications and maintain database/install/README.md, README.md, AGENTS.md, database design, status, reports, change log and audit evidence. No passwords, private host identifiers, raw exports or backups. Preserve the frozen tag and obtain separate authority for commits, phase changes and further execution.
+
+## Workbook authorization review • 16 December 2026
+
+Keep the PHP client's distinct identity. Never borrow a workbook or diagnostic name, session ticket or permission record. Treat the development client as requiring company administrator consent unless its own matching grant is verified. The query allowlist does not request QuickBooks read-only privileges. Review [the authorization findings](docs/QB_INTEGRATION.md#workbook-replacement) before any separately authorized implementation or BC06 resumption. This review grants neither. Keep the SDK hold and all posting restrictions.
+
+## BC06 • 16 December 2026
+
+The user resumed controlled verification on a newly identified isolated D-drive test file. Both approved attempts ended at BeginSession. See [the connection record](docs/audits/QB_CONNECTION_VERIFICATION.md). QuickBooks explicitly requires first-time administrator approval for MET SO-INVOICE Development. No further attempt is authorized by this check. Keep mock defaults and posting disabled. Do not reuse the old target, workbook identity or a recent-file list. Reconfirm the current approved file and both names privately before any separately resumed check. Preserve encrypted exception records outside Git. Keep raw exception text, company data and SDK logs out of the UI and job results. Require BC06 success and database safeguards before BC07.
+
+## BC06–07 authorization controls
+
+Get explicit user approval of scope before setting SDK preferences. Only the QuickBooks administrator may grant access through the prompt. Never treat umpOptional as proof that automatic login is off. Confirm the attended choice separately. Recheck the canonical path, both expected names, effective permissions and runtime versions before BC07. No SDK writes or Excel permission changes. The [WebView2 check](tests/integration/webview-messages.ps1) uses injected job outcomes and provides display evidence only. Stop after BC07.

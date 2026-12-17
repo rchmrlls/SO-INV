@@ -18,7 +18,7 @@ $readsEnabled = \Config\Integration::sdkReads();
 <body data-mode="<?= $mockMode ? 'mock' : 'sdk' ?>">
     <header class="navbar navbar-dark bg-dark px-3"><strong class="navbar-brand mb-0">MET SO-INVOICE</strong><span class="badge <?= $mockMode ? 'text-bg-warning' : 'text-bg-light' ?>">
             <?= $mockMode ? 'Mock Mode Active · Synthetic records · QuickBooks not connected' :
-                ($readsEnabled ? 'SDK mode · Verify connection in Settings' : 'QuickBooks not connected · Administrator authorization required') ?>
+                ($readsEnabled ? 'QuickBooks SDK · Verify connection in Settings' : 'QuickBooks disconnected · SDK reads disabled') ?>
         </span><span class="text-light small">Real posting disabled</span></header>
     <div class="d-flex">
         <nav class="nav flex-column nav-pills border-end bg-white p-2" aria-label="Workspace">

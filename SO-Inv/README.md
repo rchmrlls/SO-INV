@@ -1,5 +1,33 @@
 # MET SO-INVOICE
 
+## 16 December 2026 • BC06 and BC07 status
+
+The original test company passed administrator verification with attended read/write permission. The live import has no recorded completion. The user selected a different file and directed that MySQL remain stopped. Treat earlier proposals and access results below as history. Do not resume the old job, reuse its identity or enable production posting. [Actual integration audit](docs/audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
+## BC06 • Scope review • 16 December 2026
+
+The [authorization proposal](docs/QB_INTEGRATION.md#bc06-authorization-scope) covers attended read-only access to the approved isolated company without special personal-data privileges. Confirm the scope before any preference change. The administrator must approve the client in QuickBooks. Read-only access prevents future linked invoice creation until a separately authorized change and renewed consent. Keep posting disabled. [WebView2 evidence and limitations](docs/audits/BC06_AUTHORIZATION_SCOPE_AUDIT.md).
+
+## BC06 • QuickBooks requires first-time approval • 16 December 2026
+
+Two pinned attempts reached QuickBooks. Closing the blocking dialog resolved the first error (`8004051F`). QuickBooks then reported that its administrator must approve **MET SO-INVOICE Development** for the selected test file (`80042580`). The workbook permissions did not authorize this session. No ticket, company response or synchronization. [Connection results](docs/audits/QB_CONNECTION_VERIFICATION.md) and [Excel comparison](docs/audits/EXISTING_QB_AUTHORIZATION_ANALYSIS.md).
+
+Stay in Mock Mode with real reads and posting disabled. Leave Excel entries unchanged. For a future authorized check, confirm the exact test file in F2, then dismiss that window and Preferences. Arrange an administrator review of the client's requested access before connecting. The CLI and desktop now explain common SDK failures. A pending operation can be checked under Synchronization without queuing another request.
+
+## QuickBooks authorization review • 16 December 2026
+
+Keep using Mock Mode. MET SO-INVOICE can use the installed Desktop request processor. The workbook's approval does not establish permission for `MET SO-INVOICE Development`. Unless this client already has a matching grant on the approved development company, its QuickBooks administrator must authorize it. Ongoing attended access can then allow ordinary users to work within their permissions. Before seeking consent, review the [read-only permission gap and migration findings](docs/QB_INTEGRATION.md#workbook-replacement). No SDK work has resumed.
+
+## Local database • 15 December 2026
+
+**The current development database already exists. Skip both imports here.** Read-only inspection found MySQL Community 8.4.13 at `127.0.0.1:3307` with all 21 InnoDB tables, migration 001 and the existing mock ledger. XAMPP phpMyAdmin defaults to the separate MariaDB 10.4.32 server on 3306. That server is incompatible with this build. Use the [manual installation and verification guide](database/install/README.md) to reach the correct instance without switching XAMPP.
+
+For a new authorized target only, create and explicitly select empty `met_so_invoice_dev` with utf8mb4_0900_bin. Import [the consolidated schema](database/install/met_so_invoice_schema.sql) once, run [the read-only verifier](database/install/verify_installation.sql) and confirm version 1. No defaults file. Optionally import [desktop mock data](database/install/met_so_invoice_mock_data.sql) before first launch and repeat verification. Keep the PHP installer as an alternative. Never apply both, reseed a populated system or continue after a partial install. The new files have static review and a live read-only verification result. A fresh import has not been run.
+
+The private `desktop/Start-Mock.cmd` supplies process settings including DB_HOST=127.0.0.1, DB_PORT=3307, DB_NAME=met_so_invoice_dev, APP_ENV=development, MET_MODE=mock, MET_MOCK_SET=desktop and QB_ENABLE_READS=0. Keep the SDK path and pins empty. The [configuration section](database/install/README.md#configure-the-desktop) covers DB_SERVER_NAME, DB_UUID, DB_CHANGE_RECORD, scoped DB_USER, protected DB_PASSWORD and backup settings. No automatic .env loading. On the existing installation launch that helper with its owning Windows profile and confirm the Mock Mode and posting banners. Follow the desktop walkthrough below. The [database preparation audit](docs/audits/DATABASE_IMPORT_PREPARATION_AUDIT.md) documents remaining limitations.
+
 Phase 2 BUILD for a single Windows x64 workstation. QuickBooks Enterprise 24.0 owns accounting. No login. No production access or real invoice creation. This is a development tree. Formal test, debug and deployment require separate approval.
 
 ## Offline baseline frozen • 15 December 2026
@@ -52,7 +80,7 @@ Launch through the desktop shell only after database and schema checks. Sync man
 
 See docs/SYSTEM_PLAN.md, BUSINESS_RULES.md, DATABASE_DESIGN.md, ACCEPTANCE_CRITERIA.md, CHANGELOG.md, BUILD_REPORT.md and docs/audits for exact validation commands, evidence and open work.
 
-After authorization, backup assessment and independent target checks, set DB_CHANGE_RECORD to the audit reference and run php database/migrations/001.php --approved-empty-dev once as the installer. Switch to dedicated DML grants. Use strict SQL mode, no roles and schema-only privileges with escaped literal underscores. Stop on a partial install. Set Windows process TZ and server time zone to UTC for DB timestamps. Run php tests/unit/schema.php for static checks only.
+Only if choosing the alternative PHP route on a verified empty database, after authorization, backup assessment and independent target checks, set DB_CHANGE_RECORD to the audit reference and run php database/migrations/001.php --approved-empty-dev once as the installer. Switch to dedicated DML grants. Use strict SQL mode, no roles and schema-only privileges with escaped literal underscores. Stop on a partial install. Set Windows process TZ and server time zone to UTC for DB timestamps. Run php tests/unit/schema.php for static checks only.
 
 ## Backup and restore
 
