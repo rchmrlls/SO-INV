@@ -12,6 +12,7 @@ final class Desktop implements Transport
     private bool $verified = false;
     public readonly string $name;
     public readonly array $versions;
+    public readonly array $permissions;
     public static function approvedPath(string $path): string
     {
         $actual = realpath($path);
@@ -23,6 +24,9 @@ final class Desktop implements Transport
 
     public function __construct(private string $path, string $identity)
     {
+        self::$stage = 'preflight';
+        $scope = (string)getenv('QB_SDK_ACCESS');
+        requireSafe(in_array($scope, ['read-only', 'read-write'], true), 'Confirm the SDK authorization scope first.');
         requireSafe(PHP_SAPI === 'cli' && getenv('APP_ENV') === 'development' && \Config\Integration::sdkReads()
             && hash_equals(\Config\Integration::company(), $identity)
             && class_exists('COM') && preg_match('~^[A-Za-z]:[\\\\/].+\.qbw$~iD', $path)
@@ -33,8 +37,12 @@ final class Desktop implements Transport
         self::$stage = 'OpenConnection2';
         $this->processor->OpenConnection2('', 'MET SO-INVOICE Development', 1);
         try {
+            self::$stage = 'authorization request';
+            $preferences = $this->processor->AuthPreferences;
+            Authorization::request($preferences, $scope);
             self::$stage = 'BeginSession';
             $this->ticket = $this->processor->BeginSession($path, 2);
+            requireSafe($this->ticket !== null && $this->ticket !== '', 'QuickBooks did not issue a session ticket.');
             self::$stage = 'filename verification';
             $actual = realpath((string)$this->processor->GetCurrentCompanyFileName($this->ticket));
             requireSafe($actual !== false && strcasecmp($actual, realpath($path)) === 0, 'Company path mismatch.');
@@ -45,6 +53,8 @@ final class Desktop implements Transport
             }
             $this->versions = $versions;
             requireSafe(in_array('13.0',$versions,true), 'US qbXML 13.0 required.');
+            self::$stage = 'permission verification';
+            $this->permissions = Authorization::verify($preferences, $this->ticket, $scope);
             self::$stage = 'CompanyQuery';
             $company = Xml::query($this, 'Company')->CompanyRet;
             $this->name = (string)$company->CompanyName;
@@ -82,7 +92,7 @@ final class Desktop implements Transport
     public function close(): void
     {
         try {
-            if ($this->ticket !== null) $this->processor->EndSession($this->ticket);
+            if ($this->ticket !== null && $this->ticket !== '') $this->processor->EndSession($this->ticket);
         } finally {
             $this->ticket = null;
             $this->processor->CloseConnection();

@@ -46,7 +46,7 @@ final class Api
     private function queue(array $p): array
     {
         requireSafe($this->db->mock ? in_array($p['kind'] ?? '', ['full','sync'], true) : Integration::sdkReads(),
-            'QuickBooks reads are disabled. Administrator authorization is pending.');
+            'QuickBooks reads are disabled. Check the development connection settings.');
         return (new \Services\Jobs($this->db))->enqueue($p);
     }
 

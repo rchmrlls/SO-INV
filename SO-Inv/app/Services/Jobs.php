@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace Services;
 
 use Config\Database;
-use QuickBooks\{Desktop, Mock, Xml};
+use QuickBooks\{Desktop, Mock, SdkError, Xml};
 
 final class Jobs
 {
@@ -228,7 +228,7 @@ final class Jobs
                 $this->finish($job, 'done', 'Synthetic records synchronized.');
                 return true;
             }
-            requireSafe(\Config\Integration::sdkReads(), 'QuickBooks authorization pending.');
+            requireSafe(\Config\Integration::sdkReads(), 'QuickBooks reads are disabled. Check the development connection settings.');
             $qb = new Desktop((string)getenv('QB_DEV_PATH'), $db->company);
             try {
                 $db->run('UPDATE qb_companies SET name=?,verified_at=UTC_TIMESTAMP() WHERE company=?', [$qb->name, $db->company]);
@@ -239,10 +239,15 @@ final class Jobs
                 $qb->close();
             }
         } catch (\Throwable $e) {
-            $this->finish($job, 'failed', $e instanceof \DomainException ? $e->getMessage() : 'Check SDK authorization, file and database.');
+            $message = match (true) {
+                $e instanceof \DomainException => $e->getMessage(),
+                !$db->mock && $e instanceof \com_exception => SdkError::describe($e, Desktop::$stage),
+                default => 'Check SDK authorization, file and database.',
+            };
+            $this->finish($job, 'failed', $message);
             return true;
         }
-        $this->finish($job, 'done', 'Company verified. Read complete.');
+        $this->finish($job, 'done', 'QuickBooks connected and company verified. Read complete. Session closed.');
         return true;
     }
 }

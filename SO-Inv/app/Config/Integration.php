@@ -31,6 +31,7 @@ final class Integration
     public static function sdkReads(): bool
     {
         return !self::mock() && getenv('MET_MODE') === 'sdk' && getenv('QB_ENABLE_READS') === '1'
+            && in_array(getenv('QB_SDK_ACCESS'), ['read-only', 'read-write'], true)
             && (bool)getenv('QB_DEV_PATH') && preg_match('/^[a-f0-9]{64}$/D', (string)getenv('QB_APPROVED_PATH_SHA256'))
             && preg_match('/^[a-f0-9]{64}$/D', self::company());
     }
