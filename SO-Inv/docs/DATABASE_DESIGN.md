@@ -1,5 +1,17 @@
 # Database contract
 
+## 16 December 2026 • BC06 and BC07 status
+
+BC07 used the existing development schema. Company, job, progress and activity records can outlive an interrupted cache transaction. Verify them separately from all seven checkpoints before considering recovery. Never repoint earlier records to the new company. Leave the server stopped until expressly released. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
+## Manual installation contract • 15 December 2026
+
+[Install guide](../database/install/README.md) · [Static and live metadata comparison](audits/DATABASE_IMPORT_PREPARATION_AUDIT.md). The [installer](../database/install/met_so_invoice_schema.sql) repeats the 21 canonical CREATE TABLE definitions in dependency order, adds a selected-target check and ends with the guarded version 1 record using the digest of database/schema.sql. The wrapper is an alternative to migrations/001.php. No structural changes or upgrade migration. The existing 3307 database is populated.
+
+There is no required app_settings row. The optional [seed](../database/install/met_so_invoice_mock_data.sql) uses the desktop mock identity, its isolation marker and the same master and transaction mappings as the mock worker. Its fixed seen generation identifies this initial cache. It creates no jobs, logs, checkpoints or invoices. First synchronization assigns actual operation identifiers and timestamps. The [verifier](../database/install/verify_installation.sql) reads identity, objects, migration and synthetic coverage. It does not replace an independent DDL comparison or verify SDK behavior.
+
 Only verified local MySQL 8.4 development. See SYSTEM_PLAN.md sections 11–12. Migration 001 executed on the approved development server. See BC03 execution evidence.
 
 ## Migration 001 dictionary

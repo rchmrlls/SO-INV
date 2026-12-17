@@ -1,5 +1,19 @@
 # MET SO-INVOICE • Phase 2 Build assessment
 
+## 16 December 2026 • BC06 and BC07 status
+
+The administrator session, qbXML 13.0 CompanyQuery and session cleanup passed on the previous test company. WebView2 display checks used controlled outcomes. The full import last reported 22,000 invoices. Publication, cleanup for that job, repeat synchronization and register checks remain unverified. The new target has no verified session. Leave MySQL stopped. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
+**16 December 2026 • BC06 scope review.** [WebView2 and authorization evidence](audits/BC06_AUTHORIZATION_SCOPE_AUDIT.md) confirms the desktop warning and success messages render with isolated job responses. No SDK success can be inferred from the display. Real posting remains disabled. Phase 2 BUILD only.
+
+**16 December 2026 • BC06 follow-up.** The [controlled verification](audits/QB_CONNECTION_VERIFICATION.md) reached the local processor twice. A dialog blocked the first session. The second established the need for first-time administrator permission on the selected file. No connected company verification or sync. [Error display, evidence and change audit](audits/EXISTING_QB_AUTHORIZATION_ANALYSIS.md). The frozen tag remains intact. Phase 2 incomplete and posting disabled.
+
+**16 December 2026 • Phase 2 authorization assessment.** [Workbook and worker comparison](audits/QB_AUTHORIZATION_REVIEW.md) supports reuse of the installed processor. The PHP client needs its own company authorization. Its read allowlist currently operates in PHP only. Documentation updated after offline checks. No new SDK evidence, change to v0.2-dev or release of BC06–14 or B18.
+
+**15 December 2026 • installation SQL.** Prepared a [fresh-install package](../database/install/README.md) with canonical migration 001, optional synthetic ledger inputs and a read-only verifier. Confirmed the existing 3307 installation through metadata and 13 read-only result sets. No writes or new installation. See [comparison and limits](audits/DATABASE_IMPORT_PREPARATION_AUDIT.md). This work does not change the frozen application, SDK hold or Phase 2 status.
+
 **Local preservation • 15 December 2026.** The permanent repository uses `.git` on `main`. The private opening snapshot passed SHA-256 verification. See the [preservation audit](audits/REPOSITORY_PRESERVATION_AUDIT.md) for the `v0.2-dev` baseline and verification record. Earlier Git observations describe their respective cutoffs. No new functional checks or phase transition. The workstation helper, compiled output and runtime state remain private.
 
 **Frozen offline baseline • 0.2-dev • 15 December 2026** — [Finalization audit, traceability and complete inventory](audits/OFFLINE_BUILD_FINALIZATION_AUDIT.md). Offline Build completed. SDK verification deferred pending administrator authorization. Phase 2 incomplete, formal TEST unauthorized and production not ready. No application code changed at finalization.

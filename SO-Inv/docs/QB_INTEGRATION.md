@@ -1,5 +1,50 @@
 # Integration modes
 
+## 16 December 2026 • BC06 and BC07 status
+
+The original file's approved attended read/write request superseded the earlier proposal below. `QB_SDK_ACCESS` must explicitly be `read-only` or `read-write` in the authorized process. Leave it empty with reads disabled by default. The worker applies preferences after OpenConnection2 and checks ticket grants, runtime and both company names before allowing other queries. Optional unattended mode requires independent confirmation that automatic login is off. Never transfer settings to the replacement. Hold all reads and keep MySQL stopped. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement was independently pinned for a single attended read-only attempt with PutIsReadOnly(true), unattended Optional and personal data NotNeeded. BeginSession failed at 15:02 with HRESULT 80020009 and SDK 80042580. QuickBooks requires first-time administrator approval. It closed the connection without issuing a ticket. No identity response, effective grant or further request.
+
+## BC06 authorization scope
+
+Use **MET SO-INVOICE Development** only on the approved isolated company. The proposed BC06–07 scope is read-only, attended while the company is open, with no access to the SDK's special personal-data fields. It still permits access to confidential business records. Keep all credentials, paths, identifiers and diagnostic records private.
+
+| Preference | Meaning and evidence to verify |
+| --- | --- |
+| `PutIsReadOnly(true)` | QuickBooks should enforce read-only access in addition to the existing PHP query allowlist. Require `GetIsReadOnly(ticket)` and `WasAuthPreferencesObeyed(ticket)` to be true. |
+| `PutPersonalDataPref(pdpNotNeeded)` | Exclude protected fields such as SSNs and card numbers. Check `GetPersonalDataPref(ticket)` for `pdpNotNeeded` (3). |
+| `PutUnattendedModePref(umpOptional)` | No requirement for automatic login. The administrator must grant access only while this company is open. Check `GetUnattendedModePref(ticket)` and confirm the selection separately. Optional (2) alone cannot establish the checkbox state. |
+
+Intuit documents the [pre-session settings](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=38) and returned [personal-data](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=549) and [unattended-mode](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=550) preferences. The installed interop also defines umpNotNeeded (3), but the [setter reference](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=555) documents only Optional and Required. Do not treat an enum alone as proof of attended-only consent.
+
+A [read-only grant blocks writes](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=460), including a linked invoice. Read/write access would permit a broader range of operations under the user's QuickBooks rights. Any future change requires separate project approval and [administrator reauthorization](https://static.developer.intuit.com/output_html/qbdesktop/docs/develop/connections-sessions-and-authorizations.html). A grant by itself never activates posting.
+
+For a supervised session, verify the approved file under F2 and dismiss all dialogs. Have the administrator sign in on that company and inspect the prompt. Confirm the exact application, read-only wording, attended selection and no sensitive data. Decline any mismatch. Leave existing entries intact. Verify the returned filename, version list, effective preferences and a single CompanyQuery response with both expected names before business reads. Stop on failure, preserve evidence and never retry automatically.
+
+## BC06 • current status on 16 December 2026
+
+The [resumed checks](audits/QB_CONNECTION_VERIFICATION.md) on a newly confirmed test file stopped before a ticket. The local SDK recorded a blocking dialog (`8004051F`), then first-time approval required (`80042580`) after the user closed dialogs and authorized another check. The identical outer COM exception `80020009` cannot distinguish those conditions. This resolves the current approval question. It does not establish the cause on the older file. [Source, identity and upgrade analysis](audits/EXISTING_QB_AUTHORIZATION_ANALYSIS.md).
+
+The CLI and SDK worker use [SdkError](../app/QuickBooks/SdkError.php) for fixed, stage-specific messages. Numeric codes are included when supplied. Plain message matching can suggest a cause without claiming a code. The UI checks the same job up to 80 times at 250 ms intervals plus request time. A pending result calls for checking Synchronization. There is no second SDK submission. No automatic log scraping or exception export in the application. Keep SDK access suspended until administrator review and explicit resumption.
+
+## Workbook replacement
+
+**16 December 2026 • Phase 2 BUILD.** Reuse the installed local SDK components. Keep the desktop client's own name and plan for QuickBooks company administrator approval on the pinned development file unless a matching grant for this client already exists. The [source and authorization audit](audits/QB_AUTHORIZATION_REVIEW.md) records the evidence and limits. No live verification or implementation change.
+
+| Setting | Excel VBA | PHP CLI worker |
+| --- | --- | --- |
+| ProgID | `QBXMLRP2.RequestProcessor` | Same, local COM with UTF-8 conversion |
+| Connection | `OpenConnection2("", "MET QuickBooks Invoice Add-on", 1)` in four paths. A separate test uses `C3 Diagnostic`. | `OpenConnection2('', 'MET SO-INVOICE Development', 1)` |
+| Session | `BeginSession("", 2)` uses the open file. | `BeginSession($path, 2)` requires a pinned canonical path. The worker then checks the returned filename, qbXML support and company identity. |
+| Authorization | No explicit preferences or flags. | No explicit preferences or flags. The local query allowlist blocks writes. |
+
+Neither uses plain `OpenConnection`. Both specify local QuickBooks (1) and accept either single-user or multi-user file mode (2). Neither value grants permissions. Intuit [uses the application name for identification](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=558) and [warns that renaming can create another entry](https://static.developer.intuit.com/resources/QBSDK_ProGuide.pdf#page=487). Neither the empty AppID nor common COM registration conveys consent. No supported grant transfer was found for this replacement.
+
+**Before any future consent request**, review a separately authorized change to request and verify QuickBooks read-only access, attended only, without personal data. The [standard attended choice](https://quickbooks.intuit.com/learn-support/en-us/help-article/security-access/block-applications-accessing-quickbooks-company/L7JM4Ms8o_US_en_US) can grant modification rights. Stop if the prompt or effective rights exceed the approved scope. [Ongoing authorization](https://static.developer.intuit.com/output_html/qbdesktop/docs/develop/connections-sessions-and-authorizations.html) can avoid repeated administrator logins while the file is open. Changes to privileges can require renewed consent. Preserve the [deferral](QB_DEFERRED_INTEGRATION.md), company pins and disabled posting.
+
+## Runtime modes
+
 15 December 2026 • Authorization deferred. Follow [the deferred register](QB_DEFERRED_INTEGRATION.md). No BeginSession until the user resumes integration. Keep production posting disabled.
 
 - MET_MODE=mock selects a synthetic company derived from MET_MOCK_SET. The stable desktop scope and random check scopes use reserved keys and separate path markers. Configuration rejects SDK path, identity, pin or enabled reads. The worker cannot instantiate Desktop in this mode. The UI never supplies company identity, connection mode, XML, rates, sites or transaction numbers.

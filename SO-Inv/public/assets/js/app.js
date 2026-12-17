@@ -167,12 +167,13 @@ el('approve').onclick=async()=>{
         locked(async()=>{current=await api('approve',draftKey());renderDraft();});
 };
 
-async function waitForJob(operation) {
+async function waitForJob(operation, readOnly=false) {
     for(let i=0;i<80;i++){
         const job=await api('operation',{operation});
         if(!['queued','running','sending'].includes(job.state) && job.result!=='Mock recovery requested')return job;
         await new Promise(resolve=>setTimeout(resolve,250));
     }
+    if(readOnly)throw new Error('The QuickBooks check is still pending. Refresh Synchronization to see the result. Do not queue it again.');
     throw new Error('Still waiting. Check Synchronization and reopen the draft. Do not resubmit.');
 }
 function showJob(job){
@@ -226,11 +227,15 @@ pages.synchronization=progress;
 el('progress').onclick=()=>progress().catch(warn);
 async function queueRead(kind) {
     const job=await api('queue',{kind});await navigate('synchronization');
-    if(mockMode){
-        const result=await waitForJob(job.operation);
-        await progress(); showJob(result); return;
+    const status=el('readStatus');
+    if(!mockMode)status.textContent='QuickBooks operation pending. Please wait. Do not submit again.';
+    try {
+        const result=await waitForJob(job.operation, !mockMode);
+        await progress();
+        showJob(result);
+    } finally {
+        status.textContent='';
     }
-    Swal.fire({icon:'success',text:'Queued. Refresh progress to check the worker result.'});
 }
 el('sync').onclick=()=>locked(()=>queueRead('sync'));
 el('full').onclick=async()=>{if(await confirmAction('Rescan all supported datasets?'))locked(()=>queueRead('full'));};

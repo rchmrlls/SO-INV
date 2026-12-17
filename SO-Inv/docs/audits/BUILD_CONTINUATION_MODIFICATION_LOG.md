@@ -1,5 +1,11 @@
 # Phase 2 continuation changes
 
+## 16 December 2026 • BC06 and BC07 status
+
+Recorded the approved scope implementation, diagnostic and UI changes, manual consent, guarded development job, missing completion evidence, server hold and replacement target. See the linked inventory for paths and controls. No accounting writes or commits. [Actual integration audit](BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
 The BC identifier refers to the objective and corresponding sections in the supplied continuation directive. Each batch uses the preceding file contents as its comparison baseline. Paths are relative to SO-Inv. No deletions, renames, dependencies or system changes unless noted. Entry checks cover implementation only. The final audit reconciles actual paths including files outside the intended set.
 
 ## BC01
@@ -334,3 +340,19 @@ Created docs/audits/OFFLINE_BUILD_FINALIZATION_AUDIT.md. Modified .gitignore, RE
 Retained the prior audit trail in the verified encrypted opening snapshot. The [operation log](REPOSITORY_PRESERVATION_AUDIT.md) records paths, private identifier substitutions, new files, checksums, Git changes and the comparison with [the opening inventory](REPOSITORY_PRESERVATION_BASELINE.md). Earlier digests refer to the indicated historical revisions. No functional or SQL work. The B18 hold continues.
 
 The annotated tag v0.2-dev identifies initial commit `bf3581a8ee504956c0c59594b20934120ccc541b`. The follow-up titled “docs: record verification of the local v0.2-dev baseline” changes only README.md, this log and REPOSITORY_PRESERVATION_AUDIT.md. The reconstructed tag matched all 152 reviewed files. No change to application or tag.
+
+### 15 December 2026 • manual schema preparation
+
+Added database/install with three SQL files and a guide, three .gitignore exceptions, database documentation and [the preparation audit](DATABASE_IMPORT_PREPARATION_AUDIT.md). Verified 3307 metadata and read-only results. No import or database writes. Existing migration, source, private files and v0.2-dev stay unchanged. The audit identifies the complete working-tree delta and verification scope.
+
+### 16 December 2026 • BC06 authorization investigation
+
+Compared the workbook in memory with the PHP CLI transport, local registrations and Intuit guidance. Updated seven Markdown documents and added [the review and file comparison](QB_AUTHORIZATION_REVIEW.md). Preserved earlier installation work and the frozen tag. No COM instance, SQL, settings, source or Git history change.
+
+### 16 December 2026 • BC06 controlled verification
+
+Two explicitly authorized read checks stopped at BeginSession. The SDK recorded a blocking dialog and then a first-access administrator requirement. Kept two private encrypted diagnostic records outside the project. Added fixed SDK explanations and tests, updated the worker, CLI and desktop job display, and maintained the [connection record](QB_CONNECTION_VERIFICATION.md) and [complete file comparison](EXISTING_QB_AUTHORIZATION_ANALYSIS.md). Preserved unrelated worker formatting and database preparation edits. No SQL, synchronization, company settings change, accounting transaction or automatic retry.
+
+### 16 December 2026 • BC06 authorization scope and WebView2
+
+Reviewed Intuit preferences, installed metadata, the canonical test path and the BC07 prerequisites. Added an isolated WebView2 check and [the comparison and validation record](BC06_AUTHORIZATION_SCOPE_AUDIT.md). Kept the original v0.2-dev tag, earlier work, private helper, workbook, recovery evidence and mock company scope intact.

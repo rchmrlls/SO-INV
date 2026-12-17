@@ -1,5 +1,21 @@
 # Deferred QuickBooks integration
 
+## 16 December 2026 • BC06 and BC07 status
+
+Only the former company's BC06 administrator gate passed. The replacement needs independent verification. MySQL is on hold by user direction. BC07 lacks publication evidence and repeat checks. Ordinary-user verification, real register display and BC08 onward remain deferred. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
+## BC06–07 • 16 December 2026 • authorization scope
+
+The current request resumes BC06 subject to [scope approval and administrator consent](QB_INTEGRATION.md). Verify the attended choice, effective preferences, company, versions, query and cleanup. Only after BC06 succeeds and the database safeguards pass may BC07 import into the dedicated company scope. Preserve the mock ledger. Stop after BC07 regardless of the older resumption sequence below. BC08–14 stay deferred.
+
+## 16 December 2026 • BC06 resumed and stopped
+
+This update supersedes the earlier pause for two completed connection attempts only. The user selected a different isolated D-drive company and confirmed both expected names. Its own application approval was reported, but QuickBooks then required first-time administrator permission for MET SO-INVOICE Development. No ticket or synchronization. [Verification timeline](audits/QB_CONNECTION_VERIFICATION.md). BC07–14 remain deferred.
+
+Before any new check, obtain explicit resumption with the QuickBooks administrator available. Reconfirm custody, current canonical path and both names independently. Dismiss F2, Preferences and other dialogs before the attempt. Review the [SDK permission scope](QB_INTEGRATION.md#workbook-replacement) first. Stop if access exceeds the read-only scope. Do not alter an existing entry. No automatic retries. The older resumption procedure below remains conditional on these requirements.
+
 15 December 2026 • Phase 2 BUILD • Actual SDK work paused at the user's request.
 
 The administrator is unavailable for first-time integrated application authorization. The earlier generic BeginSession failure has no confirmed cause. Do not attribute it to permissions, product incompatibility or the observed file attribute without new evidence. No assumption about installed schema support establishes company behavior.

@@ -1,5 +1,11 @@
 # Changes
 
+## 16 December 2026 • BC06 and BC07 status
+
+Added explicit SDK scope and grant checks, declined-access guidance and pending feedback. Verified the earlier test company's administrator connection. Recorded incomplete BC07 evidence and the user's server hold and target change. No posting, migration or phase change. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
 ## 2026-12-14T13:27:12.1869922+08:00 • Phase 2 • B01
 
 Added or changed Established approved directories, reference and environment audits, plan baseline, safety rules, ignore and Apache denial. Dependencies and configuration — Temporary MinGit, .env.example placeholders, no system settings changed. Node/npm for approved local assets and Framework compiler with WebView2 SDK for native shell only. No database execution or project removals. Fixes, checks and documentation listed in [audit](audits/B01_BUILD_AUDIT.md). Completed. No independent Phase 1 file. Shared web root requires continued denial. Git metadata initialized on main then relocated empty to TEMP/MET-SO-Inv-Build.git after sandbox startup failure.
@@ -188,3 +194,19 @@ Audited the existing implementation, desktop restarts, mock isolation, all thirt
 ### 15 December 2026 • local preservation of 0.2-dev
 
 Verified a private encrypted opening copy. Copied existing Git metadata to the project, retained the TEMP original and disabled local line-ending conversion. Added exclusions, a placeholder-only version of the workstation settings in a non-executable launcher example, recovery instructions and [preservation evidence](audits/REPOSITORY_PRESERVATION_AUDIT.md). Redacted private identifiers in historical documentation. No runtime or accounting change.
+
+### 15 December 2026 • MySQL manual import preparation
+
+Added the [installation package](../database/install/README.md), exact SQL ignore exceptions and [audit](audits/DATABASE_IMPORT_PREPARATION_AUDIT.md). Verified the existing schema and verifier read-only on MySQL 8.4.13. No new defaults, migrations, runtime changes, fresh import, service changes or SDK activity.
+
+### 16 December 2026 • Phase 2 BUILD • BC06 authorization review
+
+Added [VBA, PHP and Intuit evidence](audits/QB_AUTHORIZATION_REVIEW.md) and updated integration guidance, README, agent instructions, status, Build report and modification log. Offline lint, fixture, schema and rendering checks passed. No runtime fixes, removals, configuration, dependency, database or QuickBooks changes. Administrator-dependent work remains deferred.
+
+### 16 December 2026 • Phase 2 BUILD • BC06 controlled attempts
+
+Added SDK failure explanations and unit coverage. Updated the CLI, worker job results and desktop read status to distinguish a queued request from a completed check. Recorded [two failures before a ticket](audits/QB_CONNECTION_VERIFICATION.md) and the [authorization analysis](audits/EXISTING_QB_AUTHORIZATION_ANALYSIS.md). Syntax, isolated fixtures, XML, rendering and simulated UI checks passed. No transport, identity, database, persistent configuration, dependency or posting changes. No deletion or rename.
+
+### 16 December 2026 • Phase 2 BUILD • BC06 permission scope and WebView2
+
+Documented read-only, attended access and exclusion of sensitive fields. Added the [WebView2 message smoke check](../tests/integration/webview-messages.ps1). Both display fixtures passed using the inline commands. Direct script launch was blocked by Windows policy. See [the scope audit](audits/BC06_AUTHORIZATION_SCOPE_AUDIT.md).

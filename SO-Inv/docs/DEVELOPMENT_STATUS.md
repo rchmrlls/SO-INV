@@ -1,5 +1,19 @@
 # Development evidence • live posting disabled
 
+## 16 December 2026 • BC06 and BC07 status
+
+Original BC06 administrator session verified. Replacement BC06 pending. BC07 interrupted or incomplete, with publication unknown. MySQL must stay stopped. No ordinary-user result or real register proof. B18 blocked. Phase 2 BUILD only. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
+
+The replacement's single read-only attempt failed at BeginSession (80042580). BC06 is blocked on first-time administrator permission. BC07 remains on hold.
+
+**16 December 2026 • BC06 preflight.** [Scope and display audit](audits/BC06_AUTHORIZATION_SCOPE_AUDIT.md). The approved path resolved. WebView2 rendered both outcomes with offline fixtures. Actual BC06 authorization remains a prerequisite for BC07. No work beyond BC07 authorized.
+
+**16 December 2026 • BC06 resumed, blocked at first-time authorization.** [Two controlled SDK attempts](audits/QB_CONNECTION_VERIFICATION.md) on the newly approved isolated file returned a dialog error, then a requirement for the QuickBooks administrator to grant MET SO-INVOICE Development access. No ticket, runtime versions, company response or synchronization. New CLI and worker messages and desktop job results checked offline. BC07–14 and B18 remain blocked or deferred. No further SDK attempt pending administrator review and explicit resumption.
+
+**16 December 2026 • BC06 remains blocked.** [Static authorization review](audits/QB_AUTHORIZATION_REVIEW.md) found distinct workbook and PHP application names. No verified development grant or supported transfer. Review explicit SDK read-only preferences before seeking administrator consent. BC06–14 remain deferred and B18 remains blocked. No SDK retry or phase change.
+
+**15 December 2026 • manual installation package.** Read-only confirmation found the existing MySQL 8.4.13 development database on 3307 with migration 001 and 21 tables. XAMPP defaults to MariaDB on 3306. No reinstall on this workstation. [Manual instructions](../database/install/README.md) and [audit](audits/DATABASE_IMPORT_PREPARATION_AUDIT.md) added in the working tree after v0.2-dev. Static checks and the read-only verifier completed. Neither import was executed. BUILD only, integration deferred, posting disabled.
+
 **Local preservation • 15 December 2026.** The permanent repository uses `.git` on `main`. The private opening snapshot passed SHA-256 verification. See the [preservation audit](audits/REPOSITORY_PRESERVATION_AUDIT.md) for the `v0.2-dev` baseline and verification record. Earlier Git observations describe their respective cutoffs.
 
 **Baseline freeze • 0.2-dev** — [Offline finalization](audits/OFFLINE_BUILD_FINALIZATION_AUDIT.md) completed on 15 December 2026. Existing offline behavior verified again, no application changes. Git preservation was pending at that cutoff. Stop further development. BC06–14 integration remains deferred pending administrator authorization. B18 and overall Phase 2 remain incomplete. No formal TEST or production.
