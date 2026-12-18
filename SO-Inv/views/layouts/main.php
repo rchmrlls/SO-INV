@@ -1,5 +1,7 @@
 <?php
 $mockMode = \Config\Integration::mock();
+$workflow = \Config\Integration::workflow();
+$cached = \Config\Integration::cached();
 $readsEnabled = \Config\Integration::sdkReads();
 ?>
 <!doctype html>
@@ -15,17 +17,16 @@ $readsEnabled = \Config\Integration::sdkReads();
     <?php endforeach ?>
 </head>
 
-<body data-mode="<?= $mockMode ? 'mock' : 'sdk' ?>">
+<body data-workflow="<?= (int)$workflow ?>" data-cache="<?= (int)$cached ?>" data-mode="<?= $mockMode ? 'mock' : 'sdk' ?>">
     <header class="navbar navbar-dark bg-dark px-3"><strong class="navbar-brand mb-0">MET SO-INVOICE</strong><span class="badge <?= $mockMode ? 'text-bg-warning' : 'text-bg-light' ?>">
-            <?= $mockMode ? 'Mock Mode Active · Synthetic records · QuickBooks not connected' :
-                ($readsEnabled ? 'QuickBooks SDK · Verify connection in Settings' : 'QuickBooks disconnected · SDK reads disabled') ?>
-        </span><span class="text-light small">Real posting disabled</span></header>
+            <?= $mockMode ? 'Mock Mode Active · Synthetic records · QuickBooks not connected' : ($readsEnabled ? 'QuickBooks SDK · Verify connection in Settings' : ($cached ? ($workflow ? 'Actual development data · Cached until refreshed' : 'Actual QuickBooks data · Cached · Read only') : 'QuickBooks disconnected · SDK reads disabled')) ?>
+        </span><span class="text-light small"><?= $workflow ? 'Attended confirmation required' : 'Real posting disabled' ?></span></header>
     <div class="d-flex">
         <nav class="nav flex-column nav-pills border-end bg-white p-2" aria-label="Workspace">
             <?php
             $pages = [
                 'dashboard' => ['speedometer2', 'Dashboard'],
-                'invoices' => ['file-earmark-plus', 'Create Invoice'],
+                'invoices' => ['file-earmark-plus', $cached ? 'Prepare Invoice' : 'Create Invoice'],
                 'drafts' => ['folder', 'Invoice Drafts'],
                 'sales-orders' => ['clipboard', 'Sales Orders'],
                 'register' => ['receipt', 'Invoice Register'],

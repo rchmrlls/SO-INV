@@ -38,3 +38,12 @@ foreach ([['order_closed'=>1],['invoiced'=>'10'],['deleted'=>1],['unit'=>'differ
     requireSafe(!Fifo::calculate($draft,[$override+$source])['allocated'],'Ineligible source.');
 }
 echo "Duplicate source, timestamps, closed, full and incompatible lines checked\n";
+$excess = ['invoiced'=>'11'] + $source;
+$sibling = Fifo::calculate(['lines'=>[$request]] + $draft, [$excess,$two]);
+requireSafe(!$sibling['shortages'] && $sibling['allocated'][0]['line_id']==='L2', 'Excess consumed or sibling lost.');
+$picker = Services\Drafts::productChoices(array_map(
+    static fn($s) => ['list_id'=>'I1','name'=>'Sample'] + $s,
+    [$excess, $two, ['compatible'=>0]+$newer, ['qty'=>null]+$source, ['invoiced'=>'10']+$source]
+));
+requireSafe(array_column($picker[0]['sources'], 'available') === [null,'7.5',null,null,null], 'Unsafe availability preview.');
+echo "Excess, open sibling, unknown and blocked balances checked\n";

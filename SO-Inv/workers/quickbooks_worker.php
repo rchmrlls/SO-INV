@@ -12,6 +12,18 @@ requireSafe(
     (int)$db->one("SELECT GET_LOCK('met_so_invoice_dev_worker',0) acquired")['acquired'] === 1,
     'Worker already active.'
 );
+// Only consume commands from this launch. Never replay a previous session or run automatic recovery.
+if (Config\Integration::cached()) {
+    $workflow = Config\Integration::workflow() ? new Services\DesktopWorkflow($db) : null;
+    while (isset($argv[1]) && is_file($argv[1])) {
+        $workflow?->poll($argv[1]);
+        usleep(300000);
+        clearstatcache(true, $argv[1]);
+        requireSafe((int)$db->one("SELECT IS_USED_LOCK('met_so_invoice_dev_worker')=CONNECTION_ID() held")['held'] === 1,
+            'Desktop lease lost.');
+    }
+    exit(0);
+}
 $path = (string)getenv('QB_DEV_PATH');
 $key = hash('sha256', strtolower($path));
 if ($db->mock) {

@@ -25,3 +25,34 @@ $xml = str_replace(['SalesOrder', '</InvoiceRet>'], ['Invoice', '<LinkedTxn><Txn
 [$inv, $detail, $links] = QuickBooks\Records::transaction(simplexml_load_string($xml), 'Invoice');
 requireSafe($inv['amount'] === null && $links[0]['so'] === 'S1' && count($detail) === 1, 'Invoice mapping.');
 echo "Synthetic invoice links checked\n";
+
+// Exercise the actual transaction observer without loading a database driver or opening a connection.
+$pdo = new class extends PDO {
+    public bool $active=false;
+    public bool $loseReply=false;
+    public function __construct() {}
+    public function beginTransaction(): bool { return $this->active=true; }
+    public function inTransaction(): bool { return $this->active; }
+    public function rollBack(): bool { $this->active=false; return true; }
+    public function commit(): bool
+    {
+        $this->active=false;
+        if ($this->loseReply) throw new RuntimeException('Lost reply');
+        return true;
+    }
+};
+$class=new ReflectionClass(Config\Database::class);
+$session=$class->newInstanceWithoutConstructor();
+$class->getProperty('db')->setValue($session,$pdo);
+$events=[];
+$observe=function(string $event) use (&$events) { $events[]=$event; };
+$session->atomic(fn()=>1,$observe);
+requireSafe($events===['Transaction started','Commit requested','Commit acknowledged'],'Acknowledgement stages.');
+$events=[];
+try { $session->atomic(fn()=>throw new RuntimeException('Abort'),$observe); } catch (RuntimeException) {}
+requireSafe($events===['Transaction started','Rollback acknowledged'],'Rollback stages.');
+$events=[];
+$pdo->loseReply=true;
+try { $session->atomic(fn()=>1,$observe); } catch (RuntimeException) {}
+requireSafe($events===['Transaction started','Commit requested'],'Invented rollback.');
+echo "PDO stand-in checked real transaction observation, rollback and acknowledgement loss\n";

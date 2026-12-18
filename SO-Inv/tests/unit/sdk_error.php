@@ -12,6 +12,8 @@ $cases = [
     [0x80040418, '', 'MET SO-INVOICE Development'],
     [0x80042580, '', 'before its first connection'],
     [0x80020009, '80042587', '80020009 / 80042587'],
+    [0x80020009, 'Begin Session error = 80042585', '80020009 / 80042585'],
+    [0x80020009, 'This application is not allowed to log in automatically', 'Leave automatic login off'],
     [0x80020009, 'Access denied by user', 'declined access'],
     [0x80020009, 'Begin Session error = 80042580', '80020009 / 80042580'],
     [0x80020009, 'This application has not accessed this QuickBooks data file before.', 'before its first connection'],

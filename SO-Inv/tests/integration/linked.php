@@ -10,6 +10,14 @@ $draft['state'] = 'Processing';
 $draft['lines'] = [$request, $request];
 $xml = LinkedInvoice::build($draft, $result, substr(uid(), 0, 24));
 validateRequest($xml);
+foreach (['available'=>'12', 'edit_seq'=>'', 'rate'=>'-1', 'po'=>'1'] as $field=>$value) {
+    $badReview = $result;
+    $badReview['allocated'][1][$field] = $value;
+    try {
+        LinkedInvoice::build($draft, $badReview, substr(uid(), 0, 24));
+        throw new RuntimeException('Invalid source accepted.');
+    } catch (DomainException) {}
+}
 requireSafe(substr_count($xml, '<LinkToTxn>') === 3 && !preg_match('/<RefNumber>|<ItemRef>|<Rate>/', $xml), 'Bad links.');
 $mock = new Mock(['<QBXML><QBXMLMsgsRs messageSetStatusCode="0"><InvoiceAddRs requestID="1" statusCode="0"><InvoiceRet><TxnID>T1</TxnID><RefNumber>0007</RefNumber></InvoiceRet></InvoiceAddRs></QBXMLMsgsRs></QBXML>']);
 $reply = LinkedInvoice::outcome($mock->exchange($xml));
