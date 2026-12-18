@@ -1,5 +1,53 @@
 # MET SO-INVOICE
 
+## User-operated development desktop • 18 December 2026
+
+The approved pinned development workflow supersedes the earlier read-only desktop restriction for explicit user actions. Preserve private pins, encrypted backup, request journals, draft revisions, source refresh and the single-use confirmation. No automatic session, synchronization, posting, job replay, developer test invoice or production access. The earlier one-invoice authorization remains consumed. See the [MVP report](docs/audits/MVP_COMPLETION_REPORT.md).
+
+## Actual desktop • 18 December 2026
+
+Use desktop/Start-Actual.cmd for read-only development cache inspection and unsaved FIFO previews. Keep desktop/actual.local.json private and Start-Mock.cmd separate. No startup recovery, queue processing, SDK session, draft writes, cache publication or posting in this mode. See the [MVP report](docs/audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • First linked development invoice verified
+
+The single attended write authorization is consumed. Preserve the verified request, allocation and recovery evidence. Never replay it. General posting remains disabled. See the [MVP report](docs/audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • [MVP attended recovery](docs/audits/MVP_COMPLETION_REPORT.md)
+
+The single extra attended read passed and is consumed. Matching SO unit sets now require fresh active item evidence. Existing flags remain unchanged. No SDK retry, database correction, sync or posting without new authorization.
+
+## 18 December 2026 • [Accelerated MVP](docs/audits/MVP_COMPLETION_REPORT.md)
+
+Offline lint fixed. Added compatibility diagnostics, exact transaction reads, order balance previews and linked allocation checks. The approved read stopped at BeginSession. No retry, cache changes or posting without fresh scope approval. BC07 remains open.
+
+## 18 December 2026 • [BC07 Excel investigation](docs/audits/BC07_EXCEL_REFERENCE_REANALYSIS.md)
+
+Preserve flags and historical quantities. No corrections, SDK calls, cleanup, replay or repeat without separate approval. The user authorized restarting only the verified dedicated 3307 instance and leaving it available. Keep posting disabled.
+
+## 17 December 2026 • Actual initial synchronization
+
+The authorization for one real full import is consumed. The scope is populated. Never rerun the clean initializer. Preserve all new and historical evidence. No SDK call, repeat, cleanup, corrective change or BC08 without fresh approval. [Import report](docs/audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](docs/audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+Keep met_so_invoice_bc07_validation and its restricted account, private diagnostics and synthetic fault histories until separately authorized cleanup. Never use it as an application fallback. Leave the historical development job untouched. No live SDK, initialization of the real scope, replay, BC08 or posting authorization. [Actual MySQL validation](docs/audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+Preserve stale full and sync jobs. Never infer rollback from an exception or replay an ambiguous outcome. Require the private diagnostic profile, run-specific publication evidence and separate attended read-only approval before a live full import. Do not change the existing backup or clean scope. [Implementation and validation](docs/audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+The operator authorized dedicated 3307 startup and read-only BC07 preflight only. Leave the verified server available. No further startup, SQL data changes, recovery or SDK call by implication. Preserve the stale running job, all earlier evidence and the new private backup. Require new scope approval before execution. [Preflight](docs/audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](docs/audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+The single authorized attended BC06 attempt passed and is consumed. Keep MySQL stopped. Require new authorization before any SDK session or database startup. Preserve prior incomplete BC07 evidence and verify isolation before any new sync. [Live verification](docs/audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+Use only the exact D-drive target designated privately on 17 December. No previous target, pin, identity, consent or job carries forward. Require fresh independent path and name checks, administrator review and explicit one-attempt approval before COM. Keep MySQL stopped and BC07 frozen. [Preparation](docs/audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](docs/audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 Keep the dedicated MySQL instance stopped at the user's direction. Preserve the earlier company's incomplete BC07 evidence. Never resume that job against a replacement, assume a rollback or reuse its permission, path, identity or checkpoints. Require explicit new target confirmation and scope approval before COM. No automatic retry, posting, mock conversion or BC08. [Actual integration audit](docs/audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
@@ -10,7 +58,7 @@ Convert MET_QuickBooks_Invoice_AddOn.xlsm into a single-workstation SO-to-invoic
 
 Use strict native PHP 8, PDO and BCMath for business rules. Keep controllers, data access, services, DOM/SimpleXML and COM transport separate. MySQL 8.4 only. Local Apache loopback and WebView2 with minimal Windows launcher. Bootstrap 5, Icons, Table, SweetAlert2, vanilla Fetch and jQuery only for Table. No login or accounts. No LAN, secrets, payloads or company data in Git.
 
-Only existing QuickBooks SOs. Exact customer ID and string PO, FIFO by date, creation instant, TxnID and position. Preserve rates, sites, units and taxes. Block shortages. Version offline drafts. Manual sync then automatic scope refresh before posting. QuickBooks assigns numbers and prints. Verify approved path and identity. Only listed reads in §14 and linked InvoiceAdd when separately authorized. No unlinked fallback, modification of posted transactions, duplicate submission or blind retry. Serialize persistent jobs, preserve recovery evidence and reconcile uncertain outcomes.
+Only existing QuickBooks SOs. Exact customer ID, preserve individual source POs across customer-wide allocation in the actual desktop, FIFO by date, creation instant, TxnID and position. Preserve rates, sites, units and taxes. Block shortages. Version offline drafts. Manual sync then automatic scope refresh before posting. QuickBooks assigns numbers and prints. Verify approved path and identity. Only listed reads in §14 and linked InvoiceAdd when separately authorized. No unlinked fallback, modification of posted transactions, duplicate submission or blind retry. Serialize persistent jobs, preserve recovery evidence and reconcile uncertain outcomes.
 
 Development met_so_invoice_dev only. Isolate test and production. Before any SQL writes verify server, environment, actual name, grants, authorization and backup and record the operation. Version migrations. No production USE or destructive SQL without authorization. Stop and disclose unexpected changes.
 

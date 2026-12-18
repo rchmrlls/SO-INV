@@ -1,5 +1,57 @@
 # MET SO-INVOICE
 
+## User-operated invoicing • 18 December 2026
+
+1. Start the dedicated development MySQL instance if separately authorized. With port 3307 available, double-click `desktop\Start-Actual.cmd`. Look for **Actual development data · Cached until refreshed**. Leave the separate mock launcher closed.
+2. Open the approved development file in QuickBooks. Verify the path in F2 and close dialogs. Keep automatic login and personal data access off.
+3. In **Prepare Invoice**, select a customer. Products load immediately from the cache. Use **Get Sales Orders** to refresh that customer’s open orders in QuickBooks. Changing the customer clears the requested lines. FIFO may use several POs. The invoice inherits a common PO or leaves it blank when they differ. Preview and save older unposted drafts again before review.
+4. Select a product and unit, enter a quantity and click **Add item**. Repeat as needed. Edit quantities in the table or remove lines. Check the invoice date and **Preview FIFO allocation**.
+5. **Save draft** stores the request and allocation locally. Use **Invoice Drafts → Open** to resume. Save after editing. **Review Invoice** checks QuickBooks and displays expected quantities, sites, rates, subtotal, tax and total.
+6. Only for an intended development invoice, select **Create Invoice**, inspect the final review and select **Confirm and create invoice** once. Cancel to leave it unposted. The worker checks source data again. A changed source requires a new refresh, allocation, save and review.
+7. Keep both windows open until the result appears. Check the assigned number and remaining quantities. Print in QuickBooks. If interrupted, inspect **Invoice Drafts** and **Invoice Register** first. Use **Verify existing invoice** on a processing or verification-required draft. Never recreate an uncertain request.
+
+A retained development draft was used to exercise editing. It is not an instruction to invoice. Production and unrestricted posting remain disabled. For synthetic development close MET and use `desktop\Start-Mock.cmd`. See [configuration](docs/QB_INTEGRATION.md) and [verification](docs/audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • First linked development invoice verified
+
+The single attended write authorization is consumed. Preserve the verified request, allocation and recovery evidence. Never replay it. General posting remains disabled. See the [MVP report](docs/audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • [MVP attended recovery](docs/audits/MVP_COMPLETION_REPORT.md)
+
+The single extra attended read passed and is consumed. Matching SO unit sets now require fresh active item evidence. Existing flags remain unchanged. No SDK retry, database correction, sync or posting without new authorization.
+
+## 18 December 2026 • [Accelerated MVP](docs/audits/MVP_COMPLETION_REPORT.md)
+
+Offline lint fixed. Added compatibility diagnostics, exact transaction reads, order balance previews and linked allocation checks. The approved read stopped at BeginSession. No retry, cache changes or posting without fresh scope approval. BC07 remains open.
+
+## 18 December 2026 • [BC07 Excel investigation](docs/audits/BC07_EXCEL_REFERENCE_REANALYSIS.md)
+
+BC07 remains open. Workbook comparison corroborates all 111 excess pairs. The exact XML triggers for 26,487 flags remain unresolved. Offline helper lint failed. No posting or repeat synchronization.
+
+## 17 December 2026 • Actual initial synchronization
+
+The first real full import committed and verified all seven checkpoints. Business reconciliation remains incomplete. Every Sales Order was flagged incompatible. Do not replay or post. [Import report](docs/audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](docs/audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+Real InnoDB publication and independent verification passed with generated data on the disposable schema. Active data matched the protected baseline. A live full import needs separate permission. [Actual MySQL validation](docs/audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+Full and incremental imports now require a protected diagnostic directory and archive key. A completed job requires an independent cache and checkpoint comparison. The live initial import remains unauthorized. [Implementation and validation](docs/audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+BC06 remains verified. The dedicated 3307 server was resumed for read-only preflight and may remain running. The candidate scope was empty and the encrypted backup verified. Full synchronization needs separate authorization. [Preflight](docs/audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](docs/audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+The newly designated development company passed one attended read-only BC06 check. MySQL is stopped. Sync and posting remain disabled. [Live verification](docs/audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+Phase 2 BUILD remains on hold for the newly designated development file. The filesystem check does not establish company identity. Keep the desktop mock-only, MySQL stopped and posting disabled. [Preparation](docs/audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](docs/audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 The original test company passed administrator verification with attended read/write permission. The live import has no recorded completion. The user selected a different file and directed that MySQL remain stopped. Treat earlier proposals and access results below as history. Do not resume the old job, reuse its identity or enable production posting. [Actual integration audit](docs/audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
@@ -76,7 +128,7 @@ app contains PHP logic, public is the dedicated loopback document root, views ho
 
 ## Intended operation and troubleshooting
 
-Launch through the desktop shell only after database and schema checks. Sync manually then select an exact customer and PO, save a draft, allocate FIFO and review provisional lines. Recheck live before any future submission. Never retry an uncertain invoice. Verify in QuickBooks, print there and retain recovery evidence. Keep encrypted backups off the web root. Restore only into a verified empty isolated development target with posting locked and reconcile first. When unavailable check DB identity, schema, worker, authorization and SDK version. No standalone or live readiness implied.
+Launch through the desktop shell only after database and schema checks. Sync manually then select the customer, save a draft, allocate FIFO and review provisional lines. Recheck live before any future submission. Never retry an uncertain invoice. Verify in QuickBooks, print there and retain recovery evidence. Keep encrypted backups off the web root. Restore only into a verified empty isolated development target with posting locked and reconcile first. When unavailable check DB identity, schema, worker, authorization and SDK version. No standalone or live readiness implied.
 
 See docs/SYSTEM_PLAN.md, BUSINESS_RULES.md, DATABASE_DESIGN.md, ACCEPTANCE_CRITERIA.md, CHANGELOG.md, BUILD_REPORT.md and docs/audits for exact validation commands, evidence and open work.
 
