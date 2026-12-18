@@ -1,5 +1,57 @@
 # Development evidence • live posting disabled
 
+## 18 December 2026 • Customer-only selection
+
+Actual desktop invoice preparation now selects by customer across eligible POs. [Verification](audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • Attended development workflow
+
+Scoped retrieval, draft editing, review and explicit confirmation are implemented in BUILD. The [MVP report](audits/MVP_COMPLETION_REPORT.md) separates live read and local draft evidence from synthetic posting tests. No production release.
+
+## 18 December 2026 • Actual desktop verified
+
+The [desktop milestone](audits/MVP_COMPLETION_REPORT.md) passed in BUILD. One open order is eligible. Draft persistence and targeted refresh need separate approval. General posting remains disabled.
+
+## 18 December 2026 • First linked development invoice verified
+
+The single attended write authorization is consumed. Preserve the verified request, allocation and recovery evidence. Never replay it. General posting remains disabled. See the [MVP report](audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • [MVP attended recovery](audits/MVP_COMPLETION_REPORT.md)
+
+The single extra attended read passed and is consumed. Matching SO unit sets now require fresh active item evidence. Existing flags remain unchanged. No SDK retry, database correction, sync or posting without new authorization.
+
+## 18 December 2026 • [Accelerated MVP](audits/MVP_COMPLETION_REPORT.md)
+
+Offline lint fixed. Added compatibility diagnostics, exact transaction reads, order balance previews and linked allocation checks. The approved read stopped at BeginSession. No retry, cache changes or posting without fresh scope approval. BC07 remains open.
+
+## 18 December 2026 • [BC07 Excel investigation](audits/BC07_EXCEL_REFERENCE_REANALYSIS.md)
+
+BC07 remains open. Workbook comparison corroborates all 111 excess pairs. The exact XML triggers for 26,487 flags remain unresolved. Offline helper lint failed. No posting or repeat synchronization.
+
+## 17 December 2026 • Actual initial synchronization
+
+Publication verified. The company is no longer empty. Compatibility flags, one customer mismatch and 111 quantity exceptions require investigation. BC07 remains open. No ordinary-user or desktop register certification. [Import report](audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+The focused transaction gate passed on real MySQL with synthetic source data. Three validation scopes retained. No live QuickBooks import or multi-company restore. BC07 remains open and B18 blocked. [Actual MySQL validation](audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+IMPLEMENTED — ISOLATED VALIDATION PASSED. BC06 preserved. All 24 fault categories exercised with synthetic components. Real transaction and SDK behavior remain unverified. No initialization, actual import, BC08, B18 or phase transition. [Implementation and validation](audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+BC07 preflight verified. Dedicated MySQL running under new authority. No new SDK session or SQL data changes. Candidate clean. Full import and reconciliation pending approval and resolution of reporting limitations. BC08, B18 and Phase 3 remain blocked. [Preflight](audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+BC06 passed on the newly designated file in one attended read-only session. The administrator confirmed the open-company restriction. CompanyQuery matched the expected identity and cleanup passed. MySQL was gracefully stopped under separate approval. Keep it stopped. BC07 requires new authorization and isolation review. B18 and Phase 3 remain blocked. [Live evidence](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+BC06 blocked before COM. The sole new target resolved, but Windows denied shared read access. Both expected names, inherited permissions and one-attempt approval remain outstanding. Previous BC07 publication remains unknown. No MySQL startup, BC07, B18 or Phase 3. [Preparation](audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 Original BC06 administrator session verified. Replacement BC06 pending. BC07 interrupted or incomplete, with publication unknown. MySQL must stay stopped. No ordinary-user result or real register proof. B18 blocked. Phase 2 BUILD only. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).

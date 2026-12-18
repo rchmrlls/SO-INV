@@ -1,5 +1,21 @@
 # Database contract
 
+## 17 December 2026 • Actual initial synchronization
+
+The active development schema now contains 33 scopes and 88,122 company rows. The preflight backup covers only the earlier 32 scopes. Schema and migration unchanged. No combined restore test. [Import report](audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+One disposable schema on the verified 3307 instance uses the pinned 21-table DDL, a dedicated DML account and separate worker lock. Development definitions and data matched before and after. No migration or runtime configuration change. [Actual MySQL validation](audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+Migration 001 and the 21-table schema remain unchanged. Cache, seven checkpoints and a Sync publication activity digest commit together. A fresh reader checks operation, scope, digest and counts under the existing worker protocol. Failure or missing evidence requires review. [Implementation and validation](audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+Read-only checks found the expected 21 tables and 167 columns. A private authenticated backup covers all 32 existing scopes and migration metadata. The combined restore procedure remains untested. No migration or scope initialization. [Preflight](audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 BC07 used the existing development schema. Company, job, progress and activity records can outlive an interrupted cache transaction. Verify them separately from all seven checkpoints before considering recovery. Never repoint earlier records to the new company. Leave the server stopped until expressly released. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).

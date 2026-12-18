@@ -29,15 +29,9 @@ Retrieve existing Sales Orders from QuickBooks only.
 
 Do not implement Sales Order creation or modification.
 
-### BR-003 — Customer and PO Filtering
+### BR-003 — Customer selection
 
-Strictly match both the selected customer and PO number.
-
-Never allocate quantities from another customer or PO.
-
-Preserve PO numbers as strings, including leading zeros.
-
-Use comparison behavior that preserves the required exact matching semantics.
+In the actual development desktop select only a customer. Match its exact QuickBooks ListID and company throughout. Eligible open lines may span different POs. Keep each source PO as text including leading zeros. Use a shared PO on the invoice only when every allocated line agrees. Otherwise leave the invoice PO blank. Preserve the legacy exact-PO scope for mock workflows and existing recovery evidence.
 
 ### BR-004 — Allocation Priority
 

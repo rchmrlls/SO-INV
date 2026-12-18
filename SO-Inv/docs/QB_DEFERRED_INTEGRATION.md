@@ -1,5 +1,29 @@
 # Deferred QuickBooks integration
 
+## 17 December 2026 • Actual initial synchronization
+
+Initial publication is verified. Business reconciliation is incomplete. Hold repeat synchronization, register checks, ordinary-user verification and subsequent milestones pending separate approval. [Import report](audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+Disposable MySQL validation passed. The real initial synchronization, subsequent repeat and register checks remain deferred pending separate scope approval. [Actual MySQL validation](audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+BC06 remains verified. The reliability code has synthetic evidence only. The first real full run, repeat, register checks and all later operations remain pending separate permission. [Implementation and validation](audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+Only the database preflight hold was lifted. The server may remain running. The initial import, repeat, register checks and later milestones remain deferred. [Preflight](audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+BC06 passed for the current target. The deferral continues for BC07 onward. No further SDK attempt, database startup or sync authorized. [Live verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+The new target supersedes all prior selections. Hold at preflight pending resolution of the sharing conflict, independent identity, grant review and separate permission. Do not resume earlier work, start MySQL or run BC07 after the diagnostic. [Preparation](audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 Only the former company's BC06 administrator gate passed. The replacement needs independent verification. MySQL is on hold by user direction. BC07 lacks publication evidence and repeat checks. Ordinary-user verification, real register display and BC08 onward remain deferred. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).

@@ -1,5 +1,57 @@
 # Changes
 
+## 18 December 2026 • Customer-only selection
+
+Actual desktop invoice preparation now selects by customer across eligible POs. [Verification](audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • Attended invoicing
+
+Connected targeted order retrieval, versioned saved allocations, confirmation and manual recovery to the existing worker and LiveInvoice service. Retained mock isolation and the development-only gate.
+
+## 18 December 2026 • Actual desktop
+
+Added pinned read-only startup, company counts, register filters, transaction details, unsaved FIFO preview and WebView2 restart checks. Preserved separate mock startup and posting restrictions.
+
+## 18 December 2026 • First linked development invoice verified
+
+The single attended write authorization is consumed. Preserve the verified request, allocation and recovery evidence. Never replay it. General posting remains disabled. See the [MVP report](audits/MVP_COMPLETION_REPORT.md).
+
+## 18 December 2026 • [MVP attended recovery](audits/MVP_COMPLETION_REPORT.md)
+
+The single extra attended read passed and is consumed. Matching SO unit sets now require fresh active item evidence. Existing flags remain unchanged. No SDK retry, database correction, sync or posting without new authorization.
+
+## 18 December 2026 • [Accelerated MVP](audits/MVP_COMPLETION_REPORT.md)
+
+Offline lint fixed. Added compatibility diagnostics, exact transaction reads, order balance previews and linked allocation checks. The approved read stopped at BeginSession. No retry, cache changes or posting without fresh scope approval. BC07 remains open.
+
+## 18 December 2026 • [BC07 Excel investigation](audits/BC07_EXCEL_REFERENCE_REANALYSIS.md)
+
+Added six read-only reports on Excel retrieval, field mapping, allocation, repository integrity and remediation. All 111 current excess pairs also occur in the historical worksheet. No implementation changes.
+
+## 17 December 2026 • Actual initial synchronization
+
+Recorded the single actual full import, independent verification, preservation checks and compatibility exceptions. The original terminal job remains unchanged. No application correction or retry. [Import report](audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+Verified actual commit, rollback, independent publication proof, isolation and volume behavior using synthetic source data. Only private harness bindings changed. The disposable database remains intact. [Actual MySQL validation](audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+Added authenticated page diagnostics, verified cache totals, a run-specific publication digest, independent read-back, conservative terminal classifications and stale sync protection. No migration or new dependency. [Implementation and validation](audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+Resumed only the verified dedicated MySQL process. Documented previous partial operational state, clean candidate, protected backup, worker limitations and proposed import checks. No functionality or schema changes. [Preflight](audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+Recorded one successful live BC06 identity check, separate administrator consent and verified closure. The unexpectedly running dedicated instance was gracefully stopped under separate approval. [Live verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+Recorded the sole replacement designation, path checks, sharing conflict, isolation risk and proposed administrator procedure. Preserved historical results and all application defaults. No SDK attempt or database access. [Preparation](audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 Added explicit SDK scope and grant checks, declined-access guidance and pending feedback. Verified the earlier test company's administrator connection. Recorded incomplete BC07 evidence and the user's server hold and target change. No posting, migration or phase change. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).

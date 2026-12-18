@@ -1,5 +1,29 @@
 # MET SO-INVOICE • Phase 2 Build assessment
 
+## 17 December 2026 • Actual initial synchronization
+
+One attended full import published 87,069 cache rows, seven checkpoints and a matching run digest. Historical and disposable fingerprints matched. Business verification remains incomplete. [Import report](audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+Twelve real MySQL cases passed, including actual writer and reader disconnects. An application exception simulated loss of acknowledgement after a successful commit. Volume publication and independent verification passed with no reconciliation differences. [Actual MySQL validation](audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+Verified 75 PHP files, five scripts, synthetic fault decisions and 82,035 observations over 149 pages. Before and after read-only comparisons matched the protected baseline. No live sync, database writes or service changes. [Implementation and validation](audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+Verified migration 001, 21 live InnoDB tables, empty candidate scope, idle worker lock and authenticated backups covering 32 scopes. Historical progress reached 22,400 invoices with no visible historical cache or checkpoints. Commit outcome remains unresolved. No live sync. [Preflight](audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+One live diagnostic passed all 15 connection, permission, identity and cleanup checks with exit 0. US qbXML 13.0 supported. No SDK retry, sync, SQL or posting. The dedicated server was found running and gracefully stopped with separate approval. No application changes. [Execution record](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+Reviewed 60 documents, local Git objects, configuration, session checks and sync isolation. Path fingerprints agreed. Shared open failed. Offline syntax, permission fixtures, error handling, XML and render checks passed. No new live result or release decision. [Preparation](audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 The administrator session, qbXML 13.0 CompanyQuery and session cleanup passed on the previous test company. WebView2 display checks used controlled outcomes. The full import last reported 22,000 invoices. Publication, cleanup for that job, repeat synchronization and register checks remain unverified. The new target has no verified session. Leave MySQL stopped. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).

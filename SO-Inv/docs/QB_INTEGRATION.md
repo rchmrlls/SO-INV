@@ -1,5 +1,43 @@
 # Integration modes
 
+## Actual cache configuration • 18 December 2026
+
+Run `desktop\Start-Actual.cmd`. Its PowerShell child checks the host, MySQL 8.4.13 installation, configuration, server UUID, data directory, process and listener. It reads the existing user DPAPI credential and ignored `desktop/actual.local.json` containing the approved path, display and legal names, path and identity SHA-256 pins and MySQL pins. Keep this file private. The selected development file is Test-SO-Inv.qbw on D. The desktop checks its recorded identity against the verified company row and completed import. Opening cached records does not attest to the currently open QBW.
+
+Process settings use APP_ENV=development, MET_MODE=sdk, QB_ENABLE_READS=0, QB_DEV_PATH, QB_APPROVED_PATH_SHA256 and QB_IDENTITY_SHA256. The helper clears MET_MOCK_SET, QB_SDK_ACCESS and MET_APPROVED_INVOICE_SHA256. MySQL uses met_so_invoice_dev at 127.0.0.1 port 3307. MET.exe sets MET_RUNTIME, supplies the private launch token to loopback Apache and starts the serialized CLI worker with the COM extension available. No COM session starts at launch. HTTP connections stay read-only. The launch-specific DB_CHANGE_RECORD separates encrypted commands between sessions. BACKUP_DIR and BACKUP_KEY_HEX come from the private workstation profile and DPAPI. Keep the initial backup, consumed review evidence and recovery journals in place.
+
+Only the exclusive worker handles explicit commands from the current launch. Saving uses no SDK. Retrieval, review, posting and recovery require the open, approved development company and verified grant. Reviews expire after ten minutes or a restart. An accepted confirmation is consumed even if revalidation fails. Review again only after checking the saved job status. Never replay an uncertain operation. Close normally after the worker returns.
+
+Use `desktop\Start-Mock.cmd` separately. It explicitly selects MET_MODE=mock and MET_MOCK_SET=desktop. Never copy its company marker into actual configuration. No automatic fallback. The actual launcher does not start MySQL, sync on launch or resume abandoned commands. See the [workflow](../README.md).
+
+## 18 December 2026 • First linked development invoice verified
+
+The single attended write authorization is consumed. Preserve the verified request, allocation and recovery evidence. Never replay it. General posting remains disabled. See the [MVP report](audits/MVP_COMPLETION_REPORT.md).
+
+## 17 December 2026 • Actual initial synchronization
+
+One attended read-only session passed the pinned identity and permission gates, retrieved all seven datasets and closed successfully. No additional SDK session is authorized. Investigate the stored exceptions before relying on the cache. [Import report](audits/BC07_ACTUAL_INITIAL_SYNCHRONIZATION_REPORT.md) · [Reconciliation](audits/BC07_ACTUAL_SOURCE_CACHE_RECONCILIATION.md)
+
+## 17 December 2026 • BC07 actual MySQL transaction validation
+
+Only the database side received actual transaction validation. QuickBooks remained disconnected. Retain BC06 controls and require fresh permission for one attended read-only full import with separate approval for scoped local writes. [Actual MySQL validation](audits/BC07_ACTUAL_MYSQL_TRANSACTION_VALIDATION.md)
+
+## 17 December 2026 • BC07 synchronization reliability
+
+Full and incremental reads enforce read-only scope and retain the original path, name, version and preference checks. Supply private BACKUP_DIR and BACKUP_KEY_HEX. Stop on unverified publication or cleanup. No SDK session authorized here. [Implementation and validation](audits/BC07_SYNCHRONIZATION_RELIABILITY_IMPLEMENTATION.md)
+
+## 17 December 2026 • BC07 preflight
+
+The BC06 key is absent from all 20 scoped tables. Verify again under lock. Preserve the previous running job and its six progress rows. Do not treat an interrupted commit as a confirmed rollback. No session authorized. [Preflight](audits/BC07_PREFLIGHT_VERIFICATION.md) · [Plan](audits/BC07_SYNCHRONIZATION_EXECUTION_PLAN.md)
+
+## 17 December 2026 • BC06 attended verification passed
+
+The current administrator verified the open company and no existing client entry. One live read-only CompanyQuery passed. Ticket preferences matched and attended-only consent was confirmed separately. The authorization to execute is consumed. Keep mock defaults and obtain fresh approval for future sessions. [Stage evidence](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md).
+
+## 17 December 2026 • BC06 clean restart preparation
+
+Only the latest privately designated file is eligible. Prepare a single attended read-only CompanyQuery with independently sourced names and a pinned path. No execution authorized. An inherited grant requires administrator review even if no prompt appears. Optional unattended mode cannot attest to the login setting. [Preparation](audits/QB_CLEAN_RESTART_PREPARATION.md) · [Verification](audits/BC06_REPLACEMENT_COMPANY_VERIFICATION.md)
+
 ## 16 December 2026 • BC06 and BC07 status
 
 The original file's approved attended read/write request superseded the earlier proposal below. `QB_SDK_ACCESS` must explicitly be `read-only` or `read-write` in the authorized process. Leave it empty with reads disabled by default. The worker applies preferences after OpenConnection2 and checks ticket grants, runtime and both company names before allowing other queries. Optional unattended mode requires independent confirmation that automatic login is off. Never transfer settings to the replacement. Hold all reads and keep MySQL stopped. [Actual integration audit](audits/BC06_BC07_ACTUAL_INTEGRATION_AUDIT.md).
