@@ -48,8 +48,10 @@ final class Reconcile
         elseif (bccomp($estimate, $inv['subtotal'], 22) !== 0) $issues[] = 'Pre-tax estimate differs from subtotal. Review rounding and adjustments';
         if ($inv['tax'] === null) $issues[] = 'Tax unavailable';
         if ($inv['amount'] === null) $issues[] = 'Official invoice total unavailable';
-        elseif ($inv['subtotal'] !== null && $inv['tax'] !== null
-            && bccomp(bcadd($inv['subtotal'], $inv['tax'], 10), $inv['amount'], 10) !== 0) {
+        elseif (
+            $inv['subtotal'] !== null && $inv['tax'] !== null
+            && bccomp(bcadd($inv['subtotal'], $inv['tax'], 10), $inv['amount'], 10) !== 0
+        ) {
             $issues[] = 'Unexpected total after reported tax';
         }
         return $issues;
@@ -71,9 +73,11 @@ final class Reconcile
             $seen = array_column($db->all('SELECT dataset FROM qb_sync_state WHERE company=?', [$c]), 'dataset');
             $last = $db->one("SELECT operation,state FROM qb_jobs WHERE company=? AND kind IN ('sync','full')
                 ORDER BY updated DESC, state='done' ASC, operation DESC LIMIT 1", [$c]);
-            if (array_diff($required, $seen) || !$last || $last['state'] !== 'done'
+            if (
+                array_diff($required, $seen) || !$last || $last['state'] !== 'done'
                 || $db->one("SELECT operation FROM qb_jobs WHERE company=? AND kind IN ('sync','full')
-                    AND state IN ('queued','running') LIMIT 1", [$c])) {
+                    AND state IN ('queued','running') LIMIT 1", [$c])
+            ) {
                 $record('Sync', 'Incomplete synchronization. Cached evidence may be stale');
             }
             if ($db->one('SELECT company FROM qb_companies WHERE company=? AND restored=1', [$c])) {
@@ -98,11 +102,13 @@ final class Reconcile
             // Only the synthetic ledger knows every subsequent fulfillment of a line.
             $cumulative = [];
             if ($db->mock) {
-                foreach ($db->all("SELECT a.so,a.line_id,SUM(a.qty) total,
+                foreach (
+                    $db->all("SELECT a.so,a.line_id,SUM(a.qty) total,
                     MIN(CAST(a.snapshot->>'$.invoiced' AS DECIMAL(30,10))) initial_qty
                     FROM invoice_allocations a JOIN invoice_drafts d USING(company,draft)
-                    WHERE a.company=? AND d.state='Posted' GROUP BY a.so,a.line_id", [$c]) as $row) {
-                    $cumulative[json_encode([$row['so'],$row['line_id']])] = bcadd($row['initial_qty'],$row['total'],10);
+                    WHERE a.company=? AND d.state='Posted' GROUP BY a.so,a.line_id", [$c]) as $row
+                ) {
+                    $cumulative[json_encode([$row['so'], $row['line_id']])] = bcadd($row['initial_qty'], $row['total'], 10);
                 }
             }
             foreach ($db->all('SELECT txn,draft,currency,subtotal,tax,amount,customer,po,txn_date FROM invoices WHERE company=? AND draft IS NOT NULL AND deleted=0', [$c]) as $inv) {
@@ -112,22 +118,22 @@ final class Reconcile
                     $record($inv['txn'], 'Missing reviewed source mapping');
                     continue;
                 }
-                foreach (['customer','po','txn_date'] as $field) {
+                foreach (['customer', 'po', 'txn_date'] as $field) {
                     if ($inv[$field] !== $draft[$field]) $record($inv['txn'], "Draft mismatch on $field");
                 }
                 foreach (self::amounts($draft['review']['estimate'], $inv) as $issue) {
                     $record($inv['txn'], $issue, str_contains($issue, 'unavailable') ? 'warning' : 'critical');
                 }
-                $mapping = $db->all('SELECT pos,so,line_id,qty,rate FROM invoice_allocations WHERE company=? AND draft=?', [$c,$inv['draft']]);
+                $mapping = $db->all('SELECT pos,so,line_id,qty,rate FROM invoice_allocations WHERE company=? AND draft=?', [$c, $inv['draft']]);
                 $indexed = [];
-                foreach ($mapping as $m) $indexed[json_encode([$m['pos'],$m['so'],$m['line_id']], JSON_THROW_ON_ERROR)] = $m;
+                foreach ($mapping as $m) $indexed[json_encode([$m['pos'], $m['so'], $m['line_id']], JSON_THROW_ON_ERROR)] = $m;
                 if (count($mapping) !== count($draft['review']['allocated'])) $record($inv['txn'], 'Allocation count mismatch');
                 $lines = $db->all('SELECT * FROM invoice_lines WHERE company=? AND txn=? ORDER BY pos', $key);
                 $links = array_column($db->all('SELECT so FROM invoice_sales_order_links WHERE company=? AND invoice=?', $key), 'so');
                 $fulfilled = [];
                 foreach ($draft['review']['allocated'] as $a) {
-                    $m = $indexed[json_encode([$a['pos'],$a['txn'],$a['line_id']], JSON_THROW_ON_ERROR)] ?? null;
-                    if (!$m || bccomp($m['qty'],$a['qty'],10) || bccomp($m['rate'],$a['rate'],12)) {
+                    $m = $indexed[json_encode([$a['pos'], $a['txn'], $a['line_id']], JSON_THROW_ON_ERROR)] ?? null;
+                    if (!$m || bccomp($m['qty'], $a['qty'], 10) || bccomp($m['rate'], $a['rate'], 12)) {
                         $record($inv['txn'], 'Stored source allocation mismatch');
                     }
                     $fulfilled[json_encode([$a['txn'], $a['line_id']])] = $db->one('SELECT invoiced FROM sales_order_lines

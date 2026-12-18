@@ -8,27 +8,46 @@ use Helpers\Decimal;
 
 final class Fifo
 {
-    public static function calculate(array $draft, array $sources): array
+    public static function invoicePo(array $allocated): string
     {
-        requireSafe(is_string($draft['po']) && trim($draft['po']) !== '' && $draft['customer'] !== ''
+        $po = $allocated[0]['po'] ?? '';
+        foreach ($allocated as $line) {
+            if (($line['po'] ?? '') !== $po) return '';
+        }
+        return $po;
+    }
+
+    public static function calculate(array $draft, array $sources, bool $customerOnly = false): array
+    {
+        requireSafe(($customerOnly || (is_string($draft['po']) && trim($draft['po']) !== '')) && $draft['customer'] !== ''
             && $draft['lines'] && ($date = \DateTimeImmutable::createFromFormat('!Y-m-d', $draft['txn_date']))
             && $date->format('Y-m-d') === $draft['txn_date'], 'Incomplete draft.');
+        if ($customerOnly) {
+            $sources = array_values(array_filter($sources, static fn($s) => $s['compatible'] && $s['customer'] === $draft['customer']));
+        }
         $unique = [];
         foreach ($sources as $source) {
-            if ($source['customer']!==$draft['customer'] || $source['po']!==$draft['po']
-                || $source['deleted'] || $source['closed'] || $source['order_closed']) continue;
-            $wanted=false;
+            if (
+                $source['customer'] !== $draft['customer'] || (!$customerOnly && $source['po'] !== $draft['po'])
+                || $source['deleted'] || $source['closed'] || $source['order_closed']
+            ) continue;
+            $wanted = false;
             foreach ($draft['lines'] as $line) {
-                if ($line['item']===$source['item'] && $line['unit']===$source['unit']) {$wanted=true;break;}
+                if ($line['item'] === $source['item'] && $line['unit'] === $source['unit']) {
+                    $wanted = true;
+                    break;
+                }
             }
             if (!$wanted) continue;
-            foreach (['txn','line_id','edit_seq','created','txn_date'] as $field) {
-                requireSafe(is_string($source[$field]??null) && trim($source[$field])!=='',
-                    'Incomplete source identity or FIFO ordering.');
+            foreach (['txn', 'line_id', 'edit_seq', 'created', 'txn_date'] as $field) {
+                requireSafe(
+                    is_string($source[$field] ?? null) && trim($source[$field]) !== '',
+                    'Incomplete source identity or FIFO ordering.'
+                );
             }
-            $id = json_encode([$source['txn'],$source['line_id']],JSON_THROW_ON_ERROR);
-            requireSafe(!isset($unique[$id]),'Repeated source line identity.');
-            $unique[$id]=true;
+            $id = json_encode([$source['txn'], $source['line_id']], JSON_THROW_ON_ERROR);
+            requireSafe(!isset($unique[$id]), 'Repeated source line identity.');
+            $unique[$id] = true;
         }
         usort($sources, static fn($a, $b) =>
         strcmp($a['txn_date'], $b['txn_date']) ?: strcmp($a['created'], $b['created'])
@@ -41,7 +60,7 @@ final class Fifo
             requireSafe(bccomp($needed, '0', 10) > 0 && $request['item'] !== '', 'Invalid request line.');
             foreach ($sources as $s) {
                 if (
-                    $s['customer'] !== $draft['customer'] || $s['po'] !== $draft['po']
+                    $s['customer'] !== $draft['customer'] || (!$customerOnly && $s['po'] !== $draft['po'])
                     || $s['item'] !== $request['item'] || $s['unit'] !== $request['unit']
                     || $s['deleted'] || $s['order_closed'] || $s['closed']
                 ) continue;

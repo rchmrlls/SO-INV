@@ -18,10 +18,24 @@ internal static class Launcher {
     static string secret;
     static Process apache, worker;
     static FileStream lease;
-    static bool smoke;
+    static bool smoke, cacheSmoke;
     static int stage = 10;
 
     static async System.Threading.Tasks.Task CheckPages(CoreWebView2 view, Form form) {
+        if(cacheSmoke) {
+            stage=30;
+            await view.ExecuteScriptAsync(File.ReadAllText(Path.Combine(Root,@"tests\integration\cache-desktop.js")));
+            for(int j=0;j<300;j++) {
+                await System.Threading.Tasks.Task.Delay(150);
+                int code;
+                if(int.TryParse(await view.ExecuteScriptAsync("window.cacheCheck"),out code)) {
+                    stage=code;
+                    if(code==0 || code>=60) break;
+                }
+            }
+            form.Close();
+            return;
+        }
         string[] pages = {"dashboard","sales-orders","register","master-data","drafts","settings","activity-logs"};
         for(int i=0;i<pages.Length;i++) {
             stage=20+i;
@@ -143,6 +157,12 @@ internal static class Launcher {
         smoke=args.Length==1 && args[0]=="--offline-smoke";
         if(smoke && (Environment.GetEnvironmentVariable("QB_ENABLE_READS")!="0" ||
             Environment.GetEnvironmentVariable("QB_IDENTITY_SHA256")!="c39209ebc2961f2189cb585fca09c7385f69725f224b07818f68db40b5617622"))return 9;
+        cacheSmoke=args.Length==1 && args[0]=="--cache-smoke";
+        if(cacheSmoke) {
+            if(Environment.GetEnvironmentVariable("MET_MODE")!="sdk" ||
+                Environment.GetEnvironmentVariable("QB_ENABLE_READS")!="0") return 9;
+            smoke=true;
+        }
         bool created;
         using(var mutex=new Mutex(true,@"Local\MET-SO-Invoice-Dev",out created)) {
             if(!created) { if(!smoke) MessageBox.Show("MET SO-INVOICE is already running."); return 1; }
@@ -160,7 +180,7 @@ internal static class Launcher {
                 lease=new FileStream(file,FileMode.CreateNew,FileAccess.ReadWrite,FileShare.ReadWrite|FileShare.Delete,
                     1,FileOptions.DeleteOnClose);
                 apache=Start(Httpd,"-X "+conf);
-                worker=Start(Php,"-d extension=com_dotnet workers\\quickbooks_worker.php \""+file+"\"");
+                worker=Start(Php,(Environment.GetEnvironmentVariable("QB_ENABLE_READS")=="0" && Environment.GetEnvironmentVariable("MET_MODE")=="sdk" && !(Environment.GetEnvironmentVariable("DB_CHANGE_RECORD")??"").StartsWith("MVP-Workflow-") ? "" : "-d extension=com_dotnet ")+"workers\\quickbooks_worker.php \""+file+"\"");
                 stage=12;
                 Ready();
                 stage=13;
@@ -169,7 +189,7 @@ internal static class Launcher {
                 Window();
                 return smoke?stage:0;
             } catch {
-                if(!smoke) MessageBox.Show("Startup blocked. Check development database, schema, PHP, local port and private logs.");
+                if(!smoke) MessageBox.Show("Startup blocked. Check company scope, dedicated development database, PHP, local port and private logs.");
                 return smoke?stage:2;
             } finally {
                 if(lease!=null)lease.Dispose();

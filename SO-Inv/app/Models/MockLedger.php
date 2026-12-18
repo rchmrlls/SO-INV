@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Models;
@@ -10,9 +11,11 @@ final class MockLedger
 {
     public function __construct(private Database $db)
     {
-        requireSafe(PHP_SAPI === 'cli' && $db->mock && Integration::mock() && $db->company === Integration::company()
-            && (int)$db->one("SELECT IS_USED_LOCK('met_so_invoice_dev_worker')=CONNECTION_ID() held")['held'] === 1,
-            'Isolated simulation worker required.');
+        requireSafe(
+            PHP_SAPI === 'cli' && $db->mock && Integration::mock() && $db->company === Integration::company()
+                && (int)$db->one("SELECT IS_USED_LOCK('met_so_invoice_dev_worker')=CONNECTION_ID() held")['held'] === 1,
+            'Isolated simulation worker required.'
+        );
     }
 
     public function initialize(): void
@@ -21,8 +24,10 @@ final class MockLedger
         $marker = Integration::marker($db->company);
         $row = $db->one('SELECT path_hash FROM qb_companies WHERE company=?', [$db->company]);
         if (!$row) {
-            $db->run("INSERT INTO qb_companies(company,name,path_hash) VALUES(?,'Mock Mode - synthetic company',?)",
-                [$db->company, $marker]);
+            $db->run(
+                "INSERT INTO qb_companies(company,name,path_hash) VALUES(?,'Mock Mode - synthetic company',?)",
+                [$db->company, $marker]
+            );
         } else {
             requireSafe(hash_equals($marker, $row['path_hash']), 'Mock company mismatch.');
         }
@@ -38,10 +43,12 @@ final class MockLedger
         foreach ($history as $entry) {
             $result = LinkedInvoice::outcome($entry['reply']);
             $set = Xml::parse($entry['request'])->QBXMLMsgsRq;
-            requireSafe(hash_equals($entry['request_hash'], hash('sha256', $entry['request']))
-                && (string)$set['newMessageSetID'] === $entry['message_id']
-                && $result['state'] === 'confirmed' && $result['txn'] === 'SIM-' . $entry['message_id'],
-                'Simulation history is incomplete.');
+            requireSafe(
+                hash_equals($entry['request_hash'], hash('sha256', $entry['request']))
+                    && (string)$set['newMessageSetID'] === $entry['message_id']
+                    && $result['state'] === 'confirmed' && $result['txn'] === 'SIM-' . $entry['message_id'],
+                'Simulation history is incomplete.'
+            );
             foreach ($set->InvoiceAddRq->InvoiceAdd->InvoiceLineAdd as $line) {
                 $id = (string)$line->LinkToTxn->TxnID;
                 $used[$id] = bcadd($used[$id] ?? '0', (string)$line->Quantity, 10);

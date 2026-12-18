@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Config;
@@ -26,6 +27,18 @@ final class Integration
             && !$identity && !getenv('QB_DEV_PATH') && !getenv('QB_APPROVED_PATH_SHA256')
             && preg_match('/^(desktop|check-[0-9a-f]{32})$/D', $set), 'Mixed integration settings prohibited.');
         return self::PREFIX . substr(hash('sha256', 'MET synthetic v1/' . $set), strlen(self::PREFIX));
+    }
+
+    public static function workflow(): bool
+    {
+        return getenv('MET_MODE') === 'sdk' && (bool)getenv('MET_RUNTIME')
+            && (bool)preg_match('/^MVP-Workflow-[a-f0-9]{32}$/D', (string)getenv('DB_CHANGE_RECORD'));
+    }
+
+    public static function cached(): bool
+    {
+        return getenv('MET_MODE') === 'sdk' && getenv('QB_ENABLE_READS') === '0'
+            && (bool)getenv('MET_RUNTIME');
     }
 
     public static function sdkReads(): bool

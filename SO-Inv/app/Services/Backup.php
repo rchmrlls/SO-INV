@@ -122,8 +122,10 @@ final class Backup
                     $db->run("INSERT INTO $table ($fields) VALUES ($params)", array_values($row));
                 }
                 $db->run('UPDATE qb_companies SET restored=1,verified_at=NULL WHERE company=?', [$db->company]);
-                requireSafe((bool)$db->one('SELECT company FROM qb_companies WHERE company=? AND restored=1 AND verified_at IS NULL',
-                    [$db->company]), 'Missing restore hold.');
+                requireSafe((bool)$db->one(
+                    'SELECT company FROM qb_companies WHERE company=? AND restored=1 AND verified_at IS NULL',
+                    [$db->company]
+                ), 'Missing restore hold.');
             });
         } finally {
             $db->one("SELECT RELEASE_LOCK('met_so_invoice_dev_worker')");

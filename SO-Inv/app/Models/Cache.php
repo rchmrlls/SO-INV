@@ -9,9 +9,15 @@ use SimpleXMLElement;
 
 final class Cache
 {
+    private array $itemSets = [];
     public const MASTERS = ['Customer' => 'customers', 'Item' => 'items', 'SalesTaxCode' => 'tax_codes', 'InventorySite' => 'inventory_sites'];
 
     public function __construct(private Database $db) {}
+
+    public function rememberItem(SimpleXMLElement $item): void
+    {
+        $this->itemSets[(string)$item->ListID] = \QuickBooks\Records::itemUnitSet($item);
+    }
 
     public static function master(string $type, SimpleXMLElement $x): array
     {
@@ -27,7 +33,7 @@ final class Cache
         ];
     }
 
-    public function save(string $type, SimpleXMLElement $x, string $generation): void
+    public function save(string $type, SimpleXMLElement $x, string $generation, ?callable $validated = null): void
     {
         if ($type === 'TxnDeleted') {
             $table = match ((string)$x->TxnDelType) {
@@ -36,18 +42,20 @@ final class Cache
                 default => throw new \DomainException('Unsupported deletion type.')
             };
             requireSafe((string)$x->TxnID !== '', 'Missing deletion ID.');
+            if ($validated) $validated();
             $this->db->run("UPDATE $table SET deleted=1 WHERE company=? AND txn=?", [$this->db->company, (string)$x->TxnID]);
             return;
         }
         if (in_array($type, ['SalesOrder', 'Invoice'], true)) {
             $invoice = $type === 'Invoice';
             $details = $invoice ? 'invoice_lines' : 'sales_order_lines';
-            [$head, $lines, $links] = \QuickBooks\Records::transaction($x, $type);
+            [$head, $lines, $links] = \QuickBooks\Records::transaction($x, $type, $this->itemSets);
             if ($invoice && $this->db->mock) {
                 requireSafe(str_starts_with($head['txn'], 'SIM-') && $head['ref'] === $head['txn']
-                    && $head['tax'] !== null && bccomp($head['tax'],'0',10) === 0, 'Unexpected mock invoice.');
+                    && $head['tax'] !== null && bccomp($head['tax'], '0', 10) === 0, 'Unexpected mock invoice.');
                 $head['amount'] = $head['subtotal'];
             }
+            if ($validated) $validated($head, $lines, $links);
             $this->upsert($invoice ? 'invoices' : 'sales_orders', $head + ['seen' => $generation]);
             $key = [$this->db->company, $head['txn']];
             $this->db->run("DELETE FROM $details WHERE company=? AND txn=?", $key);
@@ -59,7 +67,12 @@ final class Cache
             return;
         }
         $table = self::MASTERS[$type];
-        $this->upsert($table, self::master($type, $x) + ['seen' => $generation]);
+        $row = self::master($type, $x);
+        if ($type === 'Item') {
+            $this->rememberItem($x);
+        }
+        if ($validated) $validated();
+        $this->upsert($table, $row + ['seen' => $generation]);
     }
 
     private function upsert(string $table, array $row): void

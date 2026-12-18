@@ -12,7 +12,16 @@ final class Api
 
     public function handle(array $p): array
     {
-        return match ($p['action'] ?? '') {
+        $action = $p['action'] ?? '';
+        if (Integration::workflow() && in_array($action,['workflow','workflow-status'],true)) {
+            return (new \Services\DesktopWorkflow($this->db))->request($p);
+        }
+        if (Integration::cached() || Integration::workflow()) {
+            requireSafe(in_array($action, ['dashboard','list','details','choices','open','preview','operation','progress','settings'], true),
+                'Read-only QuickBooks cache. Draft changes, synchronization and invoice posting are disabled.');
+        }
+        return match ($action) {
+            'preview' => (new \Services\Review($this->db))->preview($p),
             'dashboard' => $this->dashboard(),
             'list' => (new \Models\Register($this->db))->list($p),
             'details' => (new \Models\Register($this->db))->details($p),
@@ -32,10 +41,10 @@ final class Api
                 'company' => $this->dashboard()['Company'],
                 'file' => basename((string)getenv('QB_DEV_PATH')),
                 'last_verified' => $this->dashboard()['QuickBooks · last verified UTC'],
-                'mode' => $this->db->mock ? 'Mock Mode Active · synthetic data' : 'QuickBooks SDK · posting disabled',
+                'mode' => Integration::workflow() ? 'Actual development company · attended commands' : ($this->db->mock ? 'Mock Mode Active · synthetic data' : (Integration::cached() ? 'Actual QuickBooks cache · read only' : 'QuickBooks SDK · posting disabled')),
                 'worker_reads' => Integration::sdkReads() ? 'Configured · verify before use' : 'QuickBooks not connected',
-                'invoice_creation' => $this->db->mock ? 'Simulations only' : 'Disabled',
-                'sync' => 'Manual • 5 minute overlap',
+                'invoice_creation' => $this->db->mock ? 'Simulations only' : (Integration::workflow() ? 'Reviewed development drafts only' : 'Disabled'),
+                'sync' => Integration::cached() ? 'History only · SDK disabled' : 'Manual • 5 minute overlap',
                 'backup' => getenv('BACKUP_DIR') ?: 'Unconfigured'
             ],
             'backup' => (new \Services\Backup($this->db))->create(),
@@ -45,8 +54,10 @@ final class Api
 
     private function queue(array $p): array
     {
-        requireSafe($this->db->mock ? in_array($p['kind'] ?? '', ['full','sync'], true) : Integration::sdkReads(),
-            'QuickBooks reads are disabled. Check the development connection settings.');
+        requireSafe(
+            $this->db->mock ? in_array($p['kind'] ?? '', ['full', 'sync'], true) : Integration::sdkReads(),
+            'QuickBooks reads are disabled. Check the development connection settings.'
+        );
         return (new \Services\Jobs($this->db))->enqueue($p);
     }
 
@@ -65,6 +76,12 @@ final class Api
         ];
         foreach (
             [
+                'Customers' => 'customers WHERE 1',
+                'Items' => 'items WHERE 1',
+                'Sales orders' => 'sales_orders WHERE deleted=0',
+                'Available sales orders' => "sales_orders t WHERE " . \Models\Register::AVAILABLE,
+                'Invoices' => 'invoices WHERE deleted=0',
+                'Completed posting jobs' => "qb_jobs WHERE kind='post' AND state='done'",
                 'Open sales orders' => 'sales_orders WHERE deleted=0 AND closed=0',
                 'Saved drafts' => "invoice_drafts WHERE state NOT IN ('Posted','Cancelled')",
                 ($this->db->mock ? 'Simulated invoices today' : 'Invoices created today') => "invoices WHERE deleted=0 AND created>=? AND created<?",

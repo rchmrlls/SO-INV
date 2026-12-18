@@ -16,9 +16,11 @@ final class Records
             'Missing QuickBooks timestamp or zone.'
         );
         $parsed = date_parse($v);
-        requireSafe(!$parsed['warning_count'] && !$parsed['error_count'] &&
-            preg_match('/(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/D',$v),
-            'Invalid QuickBooks timestamp.');
+        requireSafe(
+            !$parsed['warning_count'] && !$parsed['error_count'] &&
+                preg_match('/(?:Z|[+-](?:(?:0\d|1[0-3]):[0-5]\d|14:00))$/D', $v),
+            'Invalid QuickBooks timestamp.'
+        );
         return (new \DateTimeImmutable($v))->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s.u');
     }
 
@@ -39,7 +41,20 @@ final class Records
         return count($ref) ? (string)$ref->ListID : null;
     }
 
-    public static function transaction(SimpleXMLElement $x, string $type = 'SalesOrder'): array
+    public static function itemUnitSet(SimpleXMLElement $item): ?string
+    {
+        $set = $item->UnitOfMeasureSetRef;
+        if (
+            count($item->ListID) !== 1 || count($item->IsActive) !== 1
+            || !in_array((string)$item->IsActive, ['true', '1'], true)
+            || count($set) !== 1 || count($set->ListID) !== 1
+        ) return null;
+        $id = (string)$set->ListID;
+        return trim($id) !== '' && $id === trim($id) ? $id : null;
+    }
+
+    /** $itemSets must come from item reads within this company's current operation. */
+    public static function transaction(SimpleXMLElement $x, string $type = 'SalesOrder', array $itemSets = []): array
     {
         $txn = (string)$x->TxnID;
         $customer = (string)$x->CustomerRef->ListID;
@@ -47,8 +62,8 @@ final class Records
             $txn !== '' && $customer !== '' && (string)$x->EditSequence !== '' && (string)$x->TxnDate !== '',
             'Incomplete transaction identity.'
         );
-        $day = \DateTimeImmutable::createFromFormat('!Y-m-d',(string)$x->TxnDate);
-        requireSafe($day && $day->format('Y-m-d')===(string)$x->TxnDate,'Invalid transaction date.');
+        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', (string)$x->TxnDate);
+        requireSafe($day && $day->format('Y-m-d') === (string)$x->TxnDate, 'Invalid transaction date.');
         $head = [
             'txn' => $txn,
             'customer' => $customer,
@@ -70,10 +85,12 @@ final class Records
         }
         $lines = [];
         $links = [];
+        // Diagnostic counts only. Never persist source values or add them to cache rows.
+        $reasons = [];
         foreach ($x->children() as $node) {
             $tag = $node->getName();
             if (in_array($tag, [$type . 'LineGroupRet', 'DiscountLineRet', 'ShippingLineRet', 'SalesTaxLineRet'], true)) {
-                $head['compatible'] = 0;
+                $reasons[$tag] = ($reasons[$tag] ?? 0) + 1;
                 continue;
             }
             if ($tag !== $type . 'LineRet') continue;
@@ -96,13 +113,25 @@ final class Records
                 $line['invoiced'] = self::decimal((string)$node->Invoiced, 10, 20);
                 $line['closed'] = self::flag((string)$node->IsManuallyClosed);
             }
-            if ($node->xpath('SerialNumber|LotNumber|InventorySiteLocationRef|OverrideUOMSetRef|RatePercent')) {
-                $head['compatible'] = 0;
+            foreach ($node->xpath('SerialNumber|LotNumber|InventorySiteLocationRef|OverrideUOMSetRef|RatePercent') as $feature) {
+                $reason = $feature->getName();
+                // QuickBooks can repeat the item's own set. Never infer a conversion from the unit label.
+                if (
+                    $type === 'SalesOrder' && $reason === 'OverrideUOMSetRef'
+                    && count($node->OverrideUOMSetRef) === 1 && count($feature->ListID) === 1
+                    && count($node->ItemRef) === 1 && count($node->ItemRef->ListID) === 1
+                    && count($node->UnitOfMeasure) === 1 && trim($line['unit']) !== ''
+                    && trim((string)$feature->ListID) !== ''
+                    && ($itemSets[$line['item']] ?? null) === (string)$feature->ListID
+                ) {
+                    continue;
+                }
+                $reasons[$reason] = ($reasons[$reason] ?? 0) + 1;
             }
             $lines[$id] = $line;
         }
-        requireSafe($lines !== [] || !$head['compatible'], 'Missing transaction details. Previous cache retained.');
-        if (!$lines) $head['compatible'] = 0;
+        requireSafe($lines !== [] || $reasons, 'Missing transaction details. Previous cache retained.');
+        $head['compatible'] = (int)!$reasons;
         if ($type === 'Invoice') {
             // InvoiceRet offers component amounts. Do not infer the official total from them.
             $head['amount'] = null;
@@ -118,6 +147,6 @@ final class Records
                 ];
             }
         }
-        return [$head, array_values($lines), array_values($links)];
+        return [$head, array_values($lines), array_values($links), $reasons];
     }
 }

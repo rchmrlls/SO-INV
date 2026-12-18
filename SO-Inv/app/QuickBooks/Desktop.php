@@ -10,19 +10,22 @@ final class Desktop implements Transport
     private \COM $processor;
     private ?string $ticket = null;
     private bool $verified = false;
+    private bool $attempted = false;
     public readonly string $name;
     public readonly array $versions;
     public readonly array $permissions;
     public static function approvedPath(string $path): string
     {
         $actual = realpath($path);
-        requireSafe($actual!==false && is_file($actual) && strcasecmp($actual,$path)===0 &&
-            hash_equals((string)getenv('QB_APPROVED_PATH_SHA256'),hash('sha256',strtolower($actual))),
-            'Development path not independently pinned.');
+        requireSafe(
+            $actual !== false && is_file($actual) && strcasecmp($actual, $path) === 0 &&
+                hash_equals((string)getenv('QB_APPROVED_PATH_SHA256'), hash('sha256', strtolower($actual))),
+            'Development path not independently pinned.'
+        );
         return $actual;
     }
 
-    public function __construct(private string $path, string $identity)
+    public function __construct(private string $path, private string $identity, ?callable $observe = null)
     {
         self::$stage = 'preflight';
         $scope = (string)getenv('QB_SDK_ACCESS');
@@ -44,6 +47,7 @@ final class Desktop implements Transport
             $this->ticket = $this->processor->BeginSession($path, 2);
             requireSafe($this->ticket !== null && $this->ticket !== '', 'QuickBooks did not issue a session ticket.');
             self::$stage = 'filename verification';
+            if ($observe) $observe('Verifying company');
             $actual = realpath((string)$this->processor->GetCurrentCompanyFileName($this->ticket));
             requireSafe($actual !== false && strcasecmp($actual, realpath($path)) === 0, 'Company path mismatch.');
             self::$stage = 'version discovery';
@@ -52,7 +56,7 @@ final class Desktop implements Transport
                 $versions[] = (string)$version;
             }
             $this->versions = $versions;
-            requireSafe(in_array('13.0',$versions,true), 'US qbXML 13.0 required.');
+            requireSafe(in_array('13.0', $versions, true), 'US qbXML 13.0 required.');
             self::$stage = 'permission verification';
             $this->permissions = Authorization::verify($preferences, $this->ticket, $scope);
             self::$stage = 'CompanyQuery';
@@ -67,7 +71,13 @@ final class Desktop implements Transport
             self::$stage = 'company verified';
             $this->verified = true;
         } catch (\Throwable $e) {
-            $this->close();
+            try {
+                $this->close();
+            } catch (\Throwable $cleanup) {
+                if ($observe) $observe('SDK setup cleanup failed');
+                throw $cleanup;
+            }
+            if ($observe) $observe('SDK setup connection closed');
             throw $e;
         }
     }
@@ -97,5 +107,23 @@ final class Desktop implements Transport
             $this->ticket = null;
             $this->processor->CloseConnection();
         }
+    }
+
+    public function submitApproved(\Services\LiveInvoice $job): string
+    {
+        requireSafe(
+            !$this->attempted && $this->verified && $this->ticket !== null &&
+                getenv('QB_SDK_ACCESS') === 'read-write' && $this->permissions['readOnly'] === false,
+            'Attended write permission required.'
+        );
+        $xml = $job->consume($this, $this->identity);
+        $this->attempted = true;
+        return $this->processor->ProcessRequest($this->ticket, $xml);
+    }
+
+    public function storedResponse(string $messageId): string
+    {
+        requireSafe($this->verified && $this->ticket !== null, 'Verified session required.');
+        return $this->processor->ProcessRequest($this->ticket, \Services\Jobs::probe($messageId));
     }
 }

@@ -79,9 +79,34 @@ final class Xml
         return $node;
     }
 
+    public static function transactionRequest(string $type, string $txn): string
+    {
+        requireSafe(in_array($type, ['SalesOrder', 'Invoice'], true) && trim($txn) !== '', 'Invalid transaction query.');
+        $set = self::envelope();
+        $rq = self::add($set, $type . 'QueryRq');
+        $rq->setAttribute('requestID', '1');
+        self::add($rq, 'TxnID', $txn);
+        self::add($rq, 'IncludeLineItems', 'true');
+        self::add($rq, 'IncludeLinkedTxns', 'true');
+        return $set->ownerDocument->saveXML();
+    }
+
+    public static function transactionQuery(Transport $transport, string $type, string $txn): SimpleXMLElement
+    {
+        $rs = self::response($transport->exchange(self::transactionRequest($type, $txn)), $type);
+        $ret = $rs->{$type . 'Ret'};
+        requireSafe(count($rs->children()) === 1 && count($ret) === 1 &&
+            count($ret->TxnID) === 1 && (string)$ret->TxnID === $txn, 'Transaction response mismatch.');
+        return $ret;
+    }
+
     public static function query(Transport $transport, string $type, ?string $from = null, ?string $iterator = null, ?string $customer = null): SimpleXMLElement
     {
-        $xml = $transport->exchange(self::request($type, $from, $iterator, $customer));
+        return self::response($transport->exchange(self::request($type, $from, $iterator, $customer)), $type);
+    }
+
+    private static function response(string $xml, string $type): SimpleXMLElement
+    {
         $set = self::parse($xml)->QBXMLMsgsRs;
         $rs = $set->{$type . 'QueryRs'};
         requireSafe(count($set) === 1 && count($set->children()) === 1 && count($rs) === 1 &&
